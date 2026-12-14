@@ -1,0 +1,12 @@
+# Preserve the original bytes of hashed research inputs and outputs.
+results/** -text
+papers/** -text
+*.gz binary
+*.zip binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.stim linguist-generated
+*.dem linguist-generated
+results/runs/** linguist-generated
+papers/** linguist-vendored

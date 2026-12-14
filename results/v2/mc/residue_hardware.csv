@@ -1,0 +1,4 @@
+target,K,code,schedule,rounds,d_Xmem,d_Zmem,d_circ,matched_dc,copies,k,physical,ticks,hardware,qubit_ticks
+qc_378_6_21,6,qc_378_6_21,full21,21,21,21,21,1,1,6,756,151,756,114156
+qc_396_6_22,12,qc_396_6_22,seven21,22,21,21,21,0,2,6,792,157,1584,248688
+qc_396_6_22,12,qc_396_6_22,full22,22,22,22,22,1,2,6,792,158,1584,250272

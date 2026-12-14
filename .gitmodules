@@ -1,0 +1,3 @@
+[submodule "tools/QEDist"]
+	path = tools/QEDist
+	url = https://github.com/yeon-lee/QEDist.git

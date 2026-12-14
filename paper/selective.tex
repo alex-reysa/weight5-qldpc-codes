@@ -1,0 +1,302 @@
+\subsection{Which checks need a flag?}
+\label{sec:selective}
+The two six-logical codes of length 378 and 396 have nine row
+fibres of each type. Each fibre contains $L$ checks obtained from
+one another by a simultaneous translation, with $L=21$ or $22$.
+We choose flags on whole fibres. The remaining checks each have two
+hook pairs, given by the first two and last two data interactions
+in their order. Keep just those hook pairs in $H$ in
+Theorem~\ref{thm:hook}. For untagged events use the extended columns
+and for tagged events apply Theorem~\ref{thm:flags} with $C',D',S'$.
+The original check rows remain in $S'$ with zeros appended. A logical
+word in the extension still projects to a logical word on the data.
+This proves the combined lower bound. We test all columns, solve
+the four selected extensions, and obtain the matching upper bounds
+at final readout.
+
+\begin{proposition}\label{prop:minimum}
+For these two codes, full distance requires at least three flagged
+fibres of each type under the following assumptions. Use the same
+choice of check order and flags in each round and translate it within
+each fibre. At each data qubit, finish all $Z$ interactions of a round
+before the $X$ interactions of that round, and finish the latter before
+the next $Z$ interactions. Each bare check uses a single ancilla and
+five sequential CXs. Use the memory detector set and fault channels
+of this work. Three flagged fibres on each side suffice.
+\end{proposition}
+\begin{proof}
+Each bare order selects one of $5\cdot3=15$ unordered pairs of
+disjoint two-site hooks. Express a data logical as the binary sum of
+a set $a$ of singles and a list $h$ of two-site pairs drawn from
+check supports. If $j$ pairs are available as bare hooks, the cost
+is at most
+\begin{equation}\label{eq:hookcut}
+             |a|+2|h|-j .
+\end{equation}
+Unavailable pairs use two singles each. For an available pair insert a
+propagating error on the check ancilla just after its second or third
+data CX. The resulting suffix equals one of the required pairs up to
+the full stabilizer. Both channels include the requisite single-Pauli
+component of the two-qubit gate fault.
+
+These faults can be aligned in the unfolded circuit. For a $Z$ memory
+use the last $X$ checks and final data flips. The $Z$ checks have
+already touched those data, so only the terminal syndrome difference
+is affected. For an $X$ memory use the first $Z$ checks and initial
+data flips. All $X$ rounds see the same syndrome, so only the initial
+difference is affected. Further interactions of the same type commute
+with the propagated data Pauli. Opposite checks observe it without
+propagating it to new data. No flag detector for a propagating check
+is activated. In either case a whole check contributes zero to this
+slice and to the logical mask. Repeated DEM signatures may cancel,
+which can only reduce the cost. Thus \eqref{eq:hookcut} is an upper
+bound for the actual memory as well as for the extension.
+
+Each listed logical therefore excludes all choices with
+$j>|a|+2|h|-d$. Two flags leave
+$\binom92 15^7=6\,150\,937\,500$ choices per side. Rejecting choices
+in which one fibre alone exceeds a bound leaves 279,720 at length 378
+and 3,348 at length 396, in each sector. Testing the sum over all
+fibres eliminates every remaining choice. The lists have 55 words
+per sector at length 378 and 58 and 59 at length 396. The replay in
+\path{src/v2/general_proof.py} checks the syndrome and logical class
+of each word and enumerates the surviving orders. Fewer flags can
+only add available hooks. The clocks in Appendix~\ref{app:clock}
+give the other direction.
+\end{proof}
+
+In the clock of Section~\ref{sec:clock} each bare extraction occupies
+an ancilla for seven ticks. A flagged extraction takes two more ticks
+and another ancilla for seven ticks. With $18L$ ancillary qubits and
+at least six flagged fibres, the steady period obeys
+\[
+     18L T \ \ge\ 18L\cdot7+6L\cdot9,\qquad T\ge10.
+\]
+The selective schedule attains this bound. It has a 15-tick span
+per round and a ten-tick period, yielding $10r+6$ tick intervals.
+The bound depends on these lifetimes, order and fault assumptions.
+Nonuniform orders can evade the bound, as shown in
+Section~\ref{sec:short}. Other flag gadgets and syndrome
+measurements may also change the minimum.
+
+\subsection{Mixing the two halves on 252 sites}\label{sec:mix}
+An order constraint can change the required number of flags.
+Use the 21 check fibres of size six in each sector of the masked
+code. Suppose first that one hook in each bare check must be its
+cycle pair. Three options remain for the second pair. As before,
+translate the choice within a fibre and across rounds. Equation~\eqref{eq:hookcut}
+implies that at least nine $X$ fibres and six $Z$ fibres must be
+flagged. To see this, give each fibre four mutually exclusive options,
+one for a flag and three for the possible cubic pairs. A cycle pair
+is available precisely when the fibre is unflagged. For each witness
+forbid any subset of $|a|+2|h|-15$ available pairs, counting repetitions.
+With at most eight and five flags respectively, 27 and 270 words
+suffice to make the formulas inconsistent. We check the physical words
+and solve each instance with two SAT solvers in \path{src/v2/pulse_min.py}.
+The minimum period allowed by the register count is then
+$\lceil(42\cdot7+15\cdot9)/42\rceil=11$. Table~\ref{tab:maskclock}
+attains both flag minima and this period.
+
+Dropping the cycle-pair restriction gives a seven-tick period without
+any flags. We used the same short words to discard pairs, optimized
+the two disjoint pairs in each fibre, then scheduled the resulting
+orders subject to gate conflicts. The resulting two extensions have
+distance 16. We verify this bound on the actual DEM and give weight-16
+faults in each memory at both durations. The 16-round circuit on 504
+qubits costs 58,464 qubit-ticks. The dedicated, shared and recycled
+clocks take 148, 227 and 258 ticks on 756, 630 and 504 qubits.
+
+There is also a short proof of optimal span in this model. Suppose
+the round, from first reset through last check readout inclusive,
+spans at most nine ticks. At most seven are available for data CXs.
+Each site has at least two $Z$ and two $X$ interactions. With the
+$Z$-before-$X$ rule, no $X$ check can start its five CXs in the
+first two slots, and no $Z$ check can finish in the last two.
+Thus all $Z$ checks use slots 1 to 5 and all $X$ checks use 3 to 7.
+All $n/2$ gates of the $X$ checks in slot 3 must use the $n/2$
+left sites, since a right site first needs three $Z$ gates.
+Thus each left site has its two $Z$ gates in slots 1 and 2.
+Similarly, the $Z$ gates in slot 5 exhaust the right sites, forcing
+their two $X$ gates to occupy slots 6 and 7.
+This forces the cycle pair on both check types.
+
+In fact one logical word rules out \emph{all} such bare orders, even
+if the orders vary from check to check. Take the single-site $X$
+errors with zero-based indices
+\[
+  29,40,51,57,95,105,124,155,167,189,250
+\]
+and the cycle pairs $(126,132),(206,212),(224,230),(243,249)$ of
+checks $6,86,104,123$. Their sum commutes with $H_Z$ and is
+independent of the $H_X$ rows by binary elimination. This logical
+of data weight 19 costs only 15 faults by \eqref{eq:hookcut}.
+A separate three-word certificate covers the other sector.
+Thus the exhibited ten-tick span and seven-tick steady period
+are simultaneously minimal for full-distance unflagged extraction
+in this register and order model. Including preparation gives $7r+4$ ticks.
+
+\subsection{A physical matching obstruction at length 396}\label{sec:short}
+With the same seven CX slots, each cubic site must use all three
+middle slots. The $X$ check's last cubic gate picks one site of its
+triple, leaving the other two as a hook. The $Z$ check's first
+cubic gate does the same. Each selection is necessarily a perfect
+matching of physical checks to physical cubic sites. No symmetry
+of this matching is assumed.
+
+For either type, two logical words each use 14 singles and four
+disjoint cubic pairs. Their weight is 22. Installing even one of
+these pairs costs at most 21 faults for that word. The same argument
+applies to all 22 translations. The table lists the resulting
+forbidden incidences as (check fibre, omitted site fibre), numbered
+from zero within each half. Each entry stands for all 22 incidences.
+\begin{center}\small
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+Type & Word 1 & Word 2 & Forced & Word 3 $(|a|,|h|,j_{\min})$\\
+\midrule
+$X$ & $(0,1),(7,3)$ & $(1,1),(5,4)$ & $(3,1)$ & $(16,4,4)$\\
+$Z$ & $(1,1),(7,7)$ & $(2,4),(3,7)$ & $(5,7)$ & $(11,9,8)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In the $X$ case, each site in fibre 1 has neighbours in check
+fibres 0, 1 and 3. Avoiding both words forces the entire matching
+from fibre 3 onto fibre 1. Similarly fibre 7 in the $Z$ case must
+be matched from fibre 5. These choices install at least the displayed
+number of hooks in a third logical word. Equation~\eqref{eq:hookcut}
+gives costs at most 20 and 21 respectively. Therefore both bare
+memories have distance at most 21 in seven slots. The argument
+uses only the orders in the boundary round relevant to each memory.
+The six physical supports are in \path{arbitrary-matching.json}.
+The direct replay in \path{src/v2/short_matching.py} checks every
+translated support, incidence and logical class used here.
+
+\paragraph{Tightness at 396.}
+At length 396 the upper bound is tight. Split each fibre by parity
+of its physical check index. Choosing the two omitted matchings
+independently within this refinement gives an extension of distance 21.
+The resulting clocks are in Appendix~\ref{app:clock}. Each sector
+is carried to the solved matrix by a checked permutation of all
+extended columns and a permutation of the rows, allowing duality.
+The implementation tests every DEM column and exhibits 21 faults per
+memory at each of $r=1,22$. There are two clocks for these same pairs.
+Staggering uses 112 CX layers and 201 ticks in 22 rounds. Overlapping
+readout with gates changes these counts to 154 and 157. Both use 792
+qubits. This is a one-unit improvement over the best order constant
+within each fibre. The original fixed-order decoding controls use
+distance 20.
+
+\paragraph{Full distance at 396.}
+Keep the parity split. Allowing eight data slots frees the last
+cubic gates of the $X$ checks and the first cubic gates of the $Z$
+checks from the perfect matching requirement. We find an order
+whose two hook extensions are permutation equivalent, after
+exchanging the sectors, to one distance-22 extension. Its
+792 columns represent 396 data sites and 396 hook pairs.
+The two full-column permutations, the solver record and eight
+explicit detector witnesses are archived under
+\path{refine/full22/} and \path{refine/exact/}. The checks use
+both bases, both channels, and $r=1,22$. The last CX slot
+coincides with the first of the following round. This gives
+$7r+1$ CX layers and $7r+4$ ticks, hence 155 layers and 158 ticks
+for the full memory. The register bound and the six-word certificate
+make the seven-tick period and ten-tick span simultaneously optimal
+for bare extraction with $n$ ancillas and the specified order rule.
+The parity-dependent schedule thus avoids the one-third flag bound,
+which assumes the same order at every position of a fibre.
+
+\paragraph{How many checks must change at 396?}
+Define a mode to be the unordered pair of two-site hooks. Align sites
+within each fibre by translation and compare the modes with one
+template per fibre. In each sector the smallest number of mismatches
+permitting bare distance 22 is exactly 33 out of 198. Furthermore
+only eight mode assignments attain this minimum.
+
+To prove necessity, use one Boolean choice among 15 modes for each
+physical check and for each of the nine templates. Charge a mismatch
+exactly when the two choices differ. Limit the total to 33 with a
+sequential counter. For each of the ten pairs per check, introduce
+a bit equivalent to the disjunction of the modes containing it.
+For every translate of 108 verified logical decompositions $(a,h)$
+impose
+\[
+       \sum_{e\in h} {\bf1}_{e\text{ installed}}
+                  \le |a|+2|h|-22 .
+\]
+This is necessary by \eqref{eq:hookcut}. We allow arbitrary modes,
+including those without the cycle pair. The resulting 51,532 clauses
+in the $X$ sector admit only the following physical choices.
+Number the ten pairs from zero in lexicographic order on the sorted
+support at position zero. The cycle pair has number 9. The other pair
+has numbers, in fibre order,
+\[
+       4,\quad 0,\quad 0,\quad (1,4),\quad 0,\quad 4,\quad
+            (0,4),\quad 1,\quad (0,4).
+\]
+Each parenthesis alternates with either starting phase, independently.
+All eight choices cost $3\cdot11$ mismatches. Blocking these physical
+assignments leaves an unsatisfiable formula, checked with two solvers.
+An independent 87-word test leaves the same eight choices if we
+require period two but remove the mismatch budget. A duality of
+the physical matrices preserves fibre equality and exchanges sectors.
+
+For sufficiency the eight choices split into two orbits of sizes two
+and six. Each has a distance-22 representative with the clock above.
+We check all extended-column permutations and both sets of eight
+memory witnesses in \path{src/v2/hook_defects.py} and
+\path{src/v2/strong_verify.py}. This counts the choices in one sector
+at a time. It does not assert that every two can run together on the
+shortest clock.
+
+\paragraph{The obstruction at 378.}
+
+At length 378, even arbitrary physical matchings give distance at
+most 20. Use $3\cdot189$ Boolean variables per sector, one for each
+possible omitted physical incidence. At each check and each site,
+require exactly one selected incidence. For each logical $(a,h)$
+and each translate, the known cycle hooks contribute $b$ to $j$ in
+\eqref{eq:hookcut}. Forbid every subset of
+$|a|+2|h|-20-b$ of its cubic hooks from being installed together.
+Here each cubic hook corresponds to a single omission variable.
+For 70 logicals the resulting 5,880 clauses are inconsistent. We
+replay this result with CaDiCaL and Glucose and check the duality
+that exchanges the two halves and their hook sets. A distance-20
+order in Section~\ref{sec:circuits} attains the upper bound.
+These two optimality statements refer to the seven data CX
+slots and the local order assumed above. The 70 supports and
+their check are in \path{uniform_free_21_X.json} and
+\path{src/v2/short_matching.py}.
+
+\paragraph{One extra tick restores distance 21 at length 378.}
+Split each 21-site fibre into three sets according to its
+index modulo three. The clock in Appendix~\ref{app:clock} still uses
+the cycle pairs. Its 27 cubic omissions per sector no longer need
+to form a perfect matching. The reset offsets range from zero to
+three, leaving eight data CX slots in the first round. Adjacent
+rounds share a slot. We check both hook extensions against a
+single unhinted distance-21 solve by an explicit permutation,
+then verify the lower bound and a matching fault set in each of
+the eight unfolded memories. With 756 qubits this gives
+$7r+4$ ticks, or 151 at $r=21$, compared with 150 for the
+distance-20 clock and 216 for the selective schedule.
+The bare clock costs $114\,156$ qubit-ticks per block.
+As on 252 sites, the register bound and the seven-slot
+obstruction prove simultaneous optimality of period and span under
+the given lifetimes and order. Thus the flag minimum in
+Proposition~\ref{prop:minimum} depends essentially on translation
+of the order by one site.
+
+The minimum number of mode changes for full distance here is
+\emph{18 per sector}, or $18/189$ of the checks. The same one-hot
+encoding as at length 396, with a cap of 17 changes, requires only
+25 logical decompositions. The resulting 41,124 clauses are
+inconsistent in both solvers. A verified duality transports
+all 1,890 candidate pairs between the two sectors and preserves
+equality of modes within each fibre. For attainability, split by
+the site index modulo seven. The archive labelled
+\texttt{minimum21} changes six modes in nine groups of seven
+representatives, each repeated three times. Its two sectors attain
+distance 21 on the same 756 qubits, with 148 data CX layers in
+151 ticks. We verify the two extended matrices and all eight
+circuit and detector models for this order independently of the
+period-three order used for sampling.

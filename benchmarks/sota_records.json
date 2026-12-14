@@ -1,0 +1,61 @@
+{
+  "metadata": {
+    "updated": "2026-12-11",
+    "metric": "Q = k * d^2 / n",
+    "note": "Exact verified SOTA benchmarks extracted directly from primary arXiv LaTeX sources in papers/."
+  },
+  "planar_open_boundary_tile_codes_2504_09171": [
+    {"code": [288, 8, 12], "w": 6, "box": "3x3", "Q": 4.00, "exact_d": true, "ref": "arXiv:2504.09171 (Tile Codes, PRL 2025)"},
+    {"code": [288, 8, 14], "w": 8, "box": "3x3", "Q": 5.44, "exact_d": true, "ref": "arXiv:2504.09171 (Tile Codes, PRL 2025)"},
+    {"code": [288, 18, 13], "w": 8, "box": "4x4", "Q": 10.56, "exact_d": true, "ref": "arXiv:2504.09171 (Tile Codes, PRL 2025)"},
+    {"code": [512, 18, 19], "w": 8, "box": "4x4", "Q": 12.69, "exact_d": true, "ref": "arXiv:2504.09171 (Tile Codes, PRL 2025)"}
+  ],
+  "planar_open_boundary_w6_2504_08887": [
+    {"code": [54, 6, 4], "w": 6, "Q": 1.78, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [88, 6, 6], "w": 6, "Q": 2.45, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [150, 6, 8], "w": 6, "Q": 2.56, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [204, 6, 10], "w": 6, "Q": 2.94, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [247, 6, 12], "w": 6, "Q": 3.50, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [425, 6, 16], "w": 6, "Q": 3.61, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [105, 8, 6], "w": 6, "Q": 2.74, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [173, 8, 8], "w": 6, "Q": 2.96, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [273, 10, 10], "w": 6, "Q": 3.66, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [362, 10, 12], "w": 6, "Q": 3.98, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [432, 12, 12], "w": 6, "Q": 4.00, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [530, 10, 16], "w": 6, "Q": 4.83, "ref": "arXiv:2504.08887 Table 1"},
+    {"code": [648, 13, 16], "w": 6, "Q": 5.14, "ref": "arXiv:2504.08887 Table 1"}
+  ],
+  "planar_nearest_neighbor_vine_codes_2606_20263": [
+    {"code": [180, 6, 6], "n_total": 393, "d_circuit": 6, "Q_data": 1.20, "ref": "arXiv:2606.20263 (Vine Codes, June 2026)"},
+    {"code": [221, 6, 7], "n_total": 511, "d_circuit": 7, "Q_data": 1.33, "ref": "arXiv:2606.20263 (Vine Codes, June 2026)"},
+    {"code": [234, 9, 6], "n_total": 582, "d_circuit": 6, "Q_data": 1.38, "ref": "arXiv:2606.20263 (Vine Codes, June 2026)"},
+    {"code": [435, 6, 10], "n_total": 975, "d_circuit_unverified": 10, "Q_data": 1.38, "ref": "arXiv:2606.20263 Table 2 (circuit distance unverified)"}
+  ],
+  "nonlocal_weight_5_sota": [
+    {"code": [120, 8, 8], "w": 5, "Q": 4.27, "family": "CLP", "ref": "arXiv:2610.12782 Table 1"},
+    {"code": [180, 12, 8], "w": 5, "Q": 4.27, "family": "CLP", "ref": "arXiv:2610.12782 Table 1"},
+    {"code": [240, 16, 8], "w": 5, "Q": 4.27, "family": "CLP", "ref": "arXiv:2610.12782 Table 1"}
+  ],
+  "nonlocal_weight_6_sota": [
+    {"code": [48, 8, 6], "w": 6, "Q": 6.00, "family": "Coset-2BGA", "ref": "arXiv:2606.17268 Table 2"},
+    {"code": [72, 12, 6], "w": 6, "Q": 6.00, "family": "BB", "ref": "arXiv:2308.07915 (IBM Nature 2024)"},
+    {"code": [96, 8, 10], "w": 6, "Q": 8.33, "family": "Coset-2BGA", "ref": "arXiv:2606.17268 Table 2"},
+    {"code": [108, 8, 10], "w": 6, "Q": 7.41, "family": "BB", "ref": "arXiv:2308.07915"},
+    {"code": [120, 8, 12], "w": 6, "Q": 9.60, "family": "BB", "ref": "arXiv:2612.11714 Table 3"},
+    {"code": [144, 12, 12], "w": 6, "Q": 12.00, "family": "BB (Gross)", "ref": "arXiv:2308.07915 (IBM Nature 2024)"},
+    {"code": [168, 10, 14], "w": 6, "Q": 11.67, "family": "CLP", "ref": "arXiv:2610.12782 Table 1"},
+    {"code": [224, 12, 16], "w": 6, "Q": 13.71, "family": "Coset-2BGA", "ref": "arXiv:2606.17268 Table 2"},
+    {"code": [240, 8, 20], "w": 6, "Q": 13.33, "family": "CLP", "ref": "arXiv:2610.12782 Table 1"},
+    {"code": [288, 12, 18], "w": 6, "Q": 13.50, "family": "BB (Two-Gross)", "ref": "arXiv:2308.07915"},
+    {"code": [360, 20, 20], "w": 6, "Q": 22.22, "family": "CLP", "ref": "arXiv:2610.12782 Table 1"}
+  ],
+  "nonlocal_weight_7_8_sota": [
+    {"code": [112, 12, 10], "w": 7, "Q": 10.71, "family": "CLP", "ref": "arXiv:2610.12782 Table 1"},
+    {"code": [120, 8, 13], "w": 7, "Q": 11.27, "family": "BB", "ref": "arXiv:2612.11714 Table 3"},
+    {"code": [84, 16, 8], "w": 8, "Q": 12.19, "family": "Coset-2BGA", "ref": "arXiv:2606.17268 Table 2"},
+    {"code": [112, 16, 10], "w": 8, "Q": 14.29, "family": "Coset-2BGA", "ref": "arXiv:2606.17268 Table 2"},
+    {"code": [120, 18, 12], "w": 8, "Q": 21.60, "family": "BB", "ref": "arXiv:2612.11714 Table 3"},
+    {"code": [128, 16, 12], "w": 8, "Q": 18.00, "family": "Coset-2BGA", "ref": "arXiv:2606.17268 Table 2"},
+    {"code": [168, 16, 15], "w": 8, "Q": 21.43, "family": "Coset-2BGA", "ref": "arXiv:2606.17268 Table 2"}
+  ]
+}

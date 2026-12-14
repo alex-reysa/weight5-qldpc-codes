@@ -1,0 +1,30 @@
+{
+ "0": {
+  "shots": 384,
+  "same": 384,
+  "logical": 384,
+  "cost": 384,
+  "post": 175
+ },
+ "2": {
+  "shots": 384,
+  "same": 384,
+  "logical": 384,
+  "cost": 384,
+  "post": 175
+ },
+ "3": {
+  "shots": 384,
+  "same": 384,
+  "logical": 384,
+  "cost": 384,
+  "post": 175
+ },
+ "4": {
+  "shots": 384,
+  "same": 384,
+  "logical": 384,
+  "cost": 384,
+  "post": 175
+ }
+}

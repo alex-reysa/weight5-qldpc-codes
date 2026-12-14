@@ -1,0 +1,190 @@
+\section{A cyclic product and its short logical operators}
+\label{sec:construction}
+Let $P e_j=e_{j+1\bmod L}$ and $B_q=I_q\otimes(I+P)$ over $\F_2$. In an
+$a\times b$ array $A$ replace each labelled incidence $(i,j,t)$ by
+$P^t$ in block $(i,j)$, adding over repeated incidences. Write $M=A(1)$
+for the binary array obtained by setting $P=1$. The checks are
+\begin{equation}\label{eq:product}
+ H_X=\begin{bmatrix} A&B_a\end{bmatrix},\qquad
+ H_Z=\begin{bmatrix} B_b^T&A^T\end{bmatrix}.
+\end{equation}
+The first $bL$ data sites are called horizontal, the remaining $aL$
+vertical. Each set of $L$ translates of one site is a fibre. Commutation
+is $AB_b+B_aA=0$. Our principal family takes $a=b=s$ and a connected
+simple bipartite support with degree three on both sides. Thus there is
+one shift per occupied block, and each check and each data site has
+degree five. Each fibre is connected by the two-term checks, and each
+occupied block joins the corresponding fibres. All released matrices
+also pass a direct test of Tanner connectivity.
+
+\begin{proposition}\label{prop:homology}
+For any array in \eqref{eq:product} with $L\ge2$,
+\[
+ n=(a+b)L,\qquad k=a+b-2\rk M.
+\]
+If $k>0$, then $d\le L$. These statements hold for even and odd $L$.
+\end{proposition}
+\begin{proof}
+A $Z$ cycle $(h,v)$ satisfies $Ah+B_av=0$. The boundary of a coefficient
+vector $y$ is $(B_by,Ay)$. On one fibre the image of $I+P$ is the
+even-parity space and the kernel consists of constant vectors.
+Projecting $h$ to the parity of each fibre therefore gives a map onto
+$\ker M$. Indeed, choose one site on each indicated fibre. Then $Ah$
+has even parity on every row fibre and can be filled by $v$. If the
+projection vanishes, a boundary sets $h=0$, leaving $v$ constant on each
+fibre. Further boundaries preserving $h=0$ change these constants by
+$\im M$. We have proved the exact sequence
+\begin{equation}\label{eq:sequence}
+0\longrightarrow\coker M\longrightarrow
+  \ker H_X/\im H_Z^T\longrightarrow\ker M\longrightarrow0 .
+\end{equation}
+Interchanging check types and the two data sets gives the transposed
+argument. If either cokernel is nonzero it contains a nonzero coordinate
+class, represented by a full fibre of weight $L$. At least one cokernel
+is nonzero when $k>0$.
+\end{proof}
+
+\paragraph{Relation to lifted products.}
+Equation~\eqref{eq:product} is a lifted product over
+$\F_2[x]/(x^L-1)$ with scalar factor $1+x$ \cite{pk}.
+It also describes the two-row factor
+$B=\left(\begin{smallmatrix}I&I\\ I&U\end{smallmatrix}\right)$
+paired with a repeated horizontal array $D=\operatorname{diag}(D_0,D_0)$
+commuting with $U$. To see this, swap the two vertical blocks and the
+two $Z$-row blocks by $C$. Then $C^T D^T C=D^T$ and
+\[
+ BC=I+T,\qquad T=\begin{pmatrix}0&I\\ U&0\end{pmatrix}.
+\]
+Order sites along the cycles of $T$. When $U$ has $g$ cycles of length
+$r/g$, the new circumference is $2r/g$ and the base expands by $g$.
+A cyclic translation by $g\mid r$ contributes a carry to the shift
+when changing orbit index. For $\Z_\ell\times\Z_m$ with vertical
+translation in the first coordinate there are $m$ orbits and $L=2\ell$.
+A central translation of order $\ell$ in a finite group works the same
+way by ordering its cosets. The reduction requires commuting actions
+and equal orbit lengths. Multiple incidences in a projected block are
+possible in general.
+
+The same permutation calculation converts the three earlier action
+descriptions, including coset lifted products \cite{clp}, to
+\eqref{eq:product}. We check equality of both binary matrices after
+permutation. It is enough to specify the resulting small arrays.
+
+\paragraph{Counting dimensions for the multi-root choice.}
+Take $U=x^g$ in $\F_2[x]/(x^r-1)$, with $g\mid r$, and let
+$D_0(x)$ be a square polynomial array of size $s$. Each orbit of
+$T$ is indexed by its residue modulo $g$. A shift by $b$ permutes
+these indices by addition of $b\bmod g$. Thus the expanded projection
+$M$ represents $D_0$ acting on $(\F_2[x]/(x^g-1))^s$.
+For Smith diagonal entries $f_i$ of a polynomial representative of
+$D_0$, Proposition~\ref{prop:homology} gives
+\[
+        k=2\sum_{i=1}^{s}\deg\gcd(f_i,x^g-1).
+\]
+Indeed the Smith transformations are invertible modulo $x^g-1$.
+On one coordinate the kernel consists of the multiples of
+$(x^g-1)/\gcd(f_i,x^g-1)$, including the case $f_i=0$.
+This calculation keeps repeated factors in characteristic two.
+
+For example, in a $3\times3$ all-ones array replace entries
+$(2,2)$ and $(3,3)$, numbered from one, by $x$ and $x^a$.
+Clearing the first row and column gives the diagonal
+$1,1+x,1+x^a$. The shift by one connects the orbit indices.
+Choosing $a=1$ gives $k=4$ for every $g$, whereas $a=g$
+gives $k=2+2g$. Thus multiple roots can raise the dimension
+without guaranteeing a large distance. The circumference
+bound $d\le2r/g$ still applies. Nor does the two-block
+parameterization itself impose a universal $k\le4$ limit,
+as the $\code{300}{8}{14}$ of Ref.~\cite{lee} illustrates.
+Working directly with \eqref{eq:product} also permits odd
+circumferences, including $L=15$ at $n=300$.
+
+\subsection{An integer cycle test}
+\label{sec:gauge}
+Changing the origin on each row and column fibre changes an edge label
+by the difference of two vertex potentials and only permutes checks
+and data. Zero the labels on a spanning tree of the bipartite support.
+A connected simple cubic array leaves $3s-(2s-1)=s+1$ free labels.
+This gauge fixing works over every cyclic modulus.
+
+A second, smaller graph solves a useful restricted distance problem.
+Choose a nonzero word in $\ker M$, writing its support as a multiset of
+$w$ horizontal fibres with those parities. Extra pairs of occurrences
+are allowed. Pick one site at position $z_i$ for each occurrence.
+In each row fibre, pair the incident endpoints. This produces an
+oriented graph on the $w$ occurrences. For an edge $e:i\to j$ let
+$\delta_e$ be the shift at the head minus that at the tail in the common
+row. The displacement of the endpoints is
+$y_e=z_j-z_i+\delta_e$. Filling them by a shortest vertical arc costs
+$|y_e|_L=\min_{q\in\Z}|y_e+qL|$.
+Let $G$ be the signed fundamental cycle matrix of this graph, using a
+spanning forest and oriented chords with identity submatrix. Define
+\begin{equation}\label{eq:metric}
+ D_{G,L}(r)=\min_{Gy=r\ (\mathrm{mod}\ L)} \sum_e |y_e|_L .
+\end{equation}
+
+\begin{lemma}[Completion test]\label{lem:gauge}
+Every such projected word and pairing gives
+$d_Z\le w+D_{G,L}(G\delta)$. The minimum in \eqref{eq:metric} is exactly
+the graph distance from zero to $r$ on the residue group generated by
+the signed columns of $G$.
+\end{lemma}
+\begin{proof}
+An edge assignment $y$ is realizable if and only if $G(y-\delta)=0$.
+Integrate $y-\delta$ along each tree to obtain the sites $z_i$. The
+chord equations give precisely the remaining constraints. A unit step
+on an edge changes the residue by one signed column. Conversely any
+walk gives signed edge counts of total circular cost at most its length.
+XOR the chosen sites and arcs to obtain a cycle. Cancellations can only
+reduce its weight. Its horizontal projection remains the original
+nonzero word, so \eqref{eq:sequence} excludes a boundary.
+\end{proof}
+
+The same test applies to $M^T$ with the transposed shifts. We tabulate
+\eqref{eq:metric} by breadth-first search. Four occurrences on a connected
+cubic completion graph need three residues, and six need four. In the
+latter case we also add two occurrences of a single fibre to a word of
+weight four and try the incident pairings. A small table entry can reject
+a lift even when there are several hundred physical coordinates.
+
+\subsection{A complementary interval test}
+The preceding construction misses logical operators with zero horizontal
+projection. Let $W u$ denote the vector repeating each bit of $u$ all
+around its fibre. For a projected word of weight $w$ using distinct
+columns with each participating row incident exactly twice, set
+\begin{equation}\label{eq:half}
+  f=\gcd(2,L),\quad N=2L/f,\qquad
+  a_c(j)=\mathbf 1\{(2j-c)\bmod 2L<L\},\qquad
+  c\in f\Z/(2L\Z).
+\end{equation}
+Place $a_{c_i}$ on column $i$ of a coefficient vector $a$, zero
+elsewhere. Take a binary mask $u$ supported on the participating rows
+whose class in $\coker M$ is nonzero. Identify its participating bits
+with the corresponding edge mask.
+
+\begin{lemma}[Complementary intervals]\label{lem:half}
+With the preceding notation,
+\[
+ d_Z\le 2w+ f D_{G,N}\bigl((2G\delta+LGu)/f\bigr).
+\]
+\end{lemma}
+\begin{proof}
+The vector $(B_ba,Aa+Wu)$ differs from $(0,Wu)$ by a boundary and is
+logical by \eqref{eq:sequence}. A translate advances the parameter of
+$a_c$ by two, and replacing $c$ by $c+L$ complements the interval.
+The Hamming distance between $a_c$ and $a_{c'}$ is $|c-c'|_{2L}$.
+Indeed, for a displacement at most $L$ the two changing boundary arcs
+contain that many even residues in total. For odd $L$ they have opposite
+starting parities. For even $L$ the displacement is even. Each $B_b$
+term contributes two endpoints. In row $e:i\to j$ the vertical
+cost is $|c_j-c_i+2\delta_e+Lu_e|_{2L}$. Divide by $f$ and apply the
+same forest integration as above.
+\end{proof}
+
+We enumerate eligible masks by testing nonzero pairing with $\ker M^T$.
+Masks differing by a binary cut on the occurrence graph give the same
+cycle residue and can be merged. On the Fano and Desargues projections
+the four-site completion graphs are $K_4$. All seven nonzero chord masks
+are admissible, as is checked on every support in both orientations.
+The two tests supply upper bounds. The lower certificates are independent
+of the search.

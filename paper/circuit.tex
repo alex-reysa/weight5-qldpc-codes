@@ -1,0 +1,235 @@
+\section{Exact memory distance and ancilla reuse}
+\label{sec:circuits}
+
+\subsection{What is counted}
+Prepare all data in one Pauli basis, extract both sets of checks for
+$r$ rounds, then measure all data in the preparation basis. We study
+both $X$ and $Z$ memories with $r=1,d$. Only the checks in the preparation
+basis have a known initial value. For each such check use the first
+outcome, the successive differences and the last difference against
+data readout. Include flag outcomes for the opposite checks, whose
+propagated faults can change the stored bits. Record a complete basis
+of the $k$ compatible logical observables.
+
+One fault is one error instruction of the undecomposed detector error
+model (DEM) of Stim~\cite{stim}. It carries a binary detector vector
+and a logical mask. The sector distance is the minimum number of
+instructions whose sum has zero detector vector and nonzero mask.
+We give the smaller of the two sector distances as $d_{\rm circ}$.
+The certificates concern these finite memory circuits and this fault
+alphabet. They are independent of decoder performance. The projection
+does not resolve coherent faults, leakage or hardware-specific correlated
+events. General approaches to circuit-distance certification are
+discussed in Ref.~\cite{cheng}.
+
+Let $C$ contain the measured checks, $S$ the opposite checks, and $D$
+the measured logical operators, all as binary rows. A data error $v$
+has signature $\sigma(v)=(Cv,Dv)$. Its quantum sector distance is
+$\min\{|v|:Cv=0,\ Dv\ne0\}$. Fold a DEM instruction by XORing all
+detector times for each measured check, retaining its logical mask.
+A detector-free sum must have zero folded syndrome. We retain the
+unfolded DEM for all upper witnesses.
+
+\begin{theorem}[Flag projection]\label{thm:flags}
+Group flag detector bits by check and round. Suppose each untagged
+instruction has folded signature zero or $\sigma(e_i)$ for a single
+data bit. Suppose each tagged instruction has all its tags in a single
+group and has folded signature $\sigma(v)$ supported, in the sense of
+the representative $v$, on that group's check of weight $w$. For each
+group, form the distinct pairs of tag vector and folded signature.
+Require every subset of $j$ distinct pairs with zero total tag,
+$2\le j<\lfloor w/2\rfloor$, to have a representative of weight at most
+$j$ on the check. Then the sector circuit distance is at least the
+data sector distance.
+\end{theorem}
+\begin{proof}
+Take a detector-free sum. Delete duplicate pairs two at a time within
+each group. The residual group has zero tag, so cannot be a singleton.
+The subset test handles small groups. For a larger group, XOR the
+representatives. Complementing on the full check preserves the
+signature because $CS^T=DS^T=0$. Thus at most $\lfloor w/2\rfloor$
+data sites suffice. Combine groups and untagged instructions. The
+resulting data word has the same signature at cost at most the fault
+count. A nonzero mask makes it a logical word.
+\end{proof}
+At weight five the small-subset range is empty. A pair of tagged events
+can already pay for the entire shorter representative. We verify all
+other hypotheses by enumerating DEM instructions and the signatures
+of at most half the support of each opposite check. A static witness is
+converted into actual final-readout DEM indices, then checked for distinct
+indices, zero detector vector and nonzero logical mask. This proves
+equality for all flagged cases we report. Flags here are parity detectors,
+as in flag fault tolerance~\cite{flags}. A physical register can
+serve several groups because readout and reset give distinct detector
+records.
+
+\begin{theorem}[Hook extension]\label{thm:hook}
+For an unflagged schedule, let $H$ have one row per distinct nontrivial
+hook. Set
+\[
+ C'=[C\ \ CH^T],\quad D'=[D\ \ DH^T],\qquad
+ S'=\begin{bmatrix}S&0\\H&I\end{bmatrix}.
+\]
+If every folded instruction is zero or a column of
+$\bigl[\begin{smallmatrix}C'\\D'\end{smallmatrix}\bigr]$, the
+extended sector distance is a lower bound on the memory distance.
+If a minimum extended word lifts to that many DEM columns with zero
+detector vector and nonzero logical mask, the bound is exact.
+\end{theorem}
+\begin{proof}
+The map $(v,t)\mapsto v+H^Tt$ preserves syndrome and logical class. Its
+kernel is exactly the span of the auxiliary rows of $S'$, so the extended
+CSS quotient is unchanged. Replace each event by the stipulated unit
+column or zero. A detector-free logical sum becomes an extended logical
+word of no larger weight. The lifted word gives the other inequality.
+\end{proof}
+A propagating ancilla fault can affect a suffix of a check order.
+Modulo that check one may use the complementary prefix, keeping the
+shorter support. We list cuts after gates 2 through $w-2$ and deduplicate
+the sorted supports. At weight five these are the first and last pairs.
+The column test on the actual DEM removes any dependence on a conjectured
+list of propagation mechanisms. We solve each selected extension with
+unhinted QEDist, then seek the prescribed columns in a common unfolded
+detector time slice. All reported minima lift. The implementation in
+\path{src/bare.py} checks the two inequalities separately.
+
+For a rotated patch every DEM column has one or two detectors. A
+two-detector column carries no logical flip. Attach singletons to one
+of two extra vertices according to their logical bit. In a detector-free
+logical sum both extra vertices have odd degree and must be joined by
+a path. Conversely such a path witnesses failure. A breadth-first
+search is exact here. We never use a graphlike approximation to bound
+a hypergraph DEM.
+
+\subsection{Choosing a hook order}
+Colour the two halves of each check matrix by disjoint matchings. Use
+the left half of a $Z$ extraction first, then the right half at the same
+time as the left half of the next $X$ extraction. Alternate to the final
+right half of $X$. At a data site, the relative ordering needed for the
+two types is consistent because the left and right data sets are
+disjoint at every simultaneous step. This staggered schedule has five
+data CX matchings per check. In our regular unflagged examples it
+uses $5r+2$ time layers containing a CX, including start and drain.
+An isolated round therefore uses seven such layers. Circuit depth
+depends on the clock model and code structure~\cite{obstruction,proxima}.
+
+On the cubic half of an $X$ check, choose which edge to put third.
+On the cubic half of a $Z$ check, choose which to put first. These
+choices fix the hook pairs. First test all three matching positions
+for each sector. When necessary, choose the omitted edge by a perfect
+matching on the projected support and recolour the remaining two-factor.
+We choose orders by extension distance before Monte Carlo sampling.
+For $\code{400}{8}{19}$ the 60 projected choices in each sector give
+13 extension minima of 19 and 47 of 17. The initial colouring
+gave memory distance 17 in both bases. Changing the matching
+raised this to 19 at fixed physical size and duration. For $\code{378}{6}{21}$ a
+single choice per sector reaches 20. The remaining 55 in each sector
+have explicit upper witnesses of cost at most 19.
+For $\code{396}{6}{22}$ none of the 56 choices per sector exceeds 20.
+For both six-logical examples the latter bounds are actual detector
+witnesses at both durations with the complementary order fixed.
+For the length-396 code, even nonuniform physical matchings cannot
+restore 22 in seven CX slots (Section~\ref{sec:short}).
+
+For $\code{252}{6}{16}$ the initial three choices attain at most 12.
+The projected cubic supports on 21 fibres of size six admit 1,920
+perfect matchings per sector. Solving 16 and 27 extensions in the
+two sectors yields an upper bound of 15 on every such extension.
+To transport a witness, keep shared pairs and replace each missing
+pair by its two data faults. This preserves the projected logical word.
+The selected matching reaches 15 in both actual memories. Its compressed
+16-round circuit takes 115 ticks on 504 qubits. Allowing a pair to
+contain one site from each half restores distance 16 at a cost of
+one more tick \emph{in total}, as shown in Section~\ref{sec:mix}.
+
+\begin{table}[tb]
+\centering\small
+\caption{Exact distances at both $r=1$ and $r=d$, in both bases.
+Bare entries use one translated order per fibre. Finer orders at
+lengths 378 and 396 reach 21 and 22 (Section~\ref{sec:short}). The unrestricted
+252-site order in Table~\ref{tab:maskclock} attains 16. All dedicated and shared
+flag entries attain $d$. The Gross control uses two flags per check.}
+\label{tab:circuits}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Bare}&\multicolumn{2}{c}{Flagged qubits}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Data code & $d$ & $d_{\rm circ}$ & Qubits & Shared & Dedicated\\
+\midrule
+\rowsfrom{generated/circuits.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Scheduling the flags}
+\label{sec:clock}
+For weight five the dedicated construction puts two flag CXs around the
+inner three interactions, with the direction chosen to detect the
+propagating Pauli. With $n$ check ancillas and $n$ dedicated flags the
+footprint is $3n$. One bank shared between $X$ and $Z$ checks takes
+$5n/2$ qubits. In this timeline we finish and read the previous flag
+before resetting it for the new check. All ordinary schedules count a
+preparation or measurement step separately from a CX step.
+
+A second clock allows disjoint measurements, resets and CXs in a tick.
+Start a $Z$ block every $T$ ticks and an $X$ block $\Delta$ ticks later.
+Within a bare block reset, apply five CXs, then read the check ancilla.
+Within a flagged block the sequence is reset, first data CX, first
+flag CX, middle three data CXs, second flag CX, final data CX and
+readout. Reset and read the flag on the first and last data CX ticks.
+Its live time is seven ticks. The four $(T,\Delta)$ choices are
+$(7,2)$ bare, $(9,3)$ dedicated, $(14,7)$ shared and $(16,8)$ recycled.
+In the last schedule the idle opposite syndrome register itself serves
+as the entire bank. The two nine-tick check windows share one tick in
+which the previous check is read and the next check is reset on
+different qubits. Each reused flag has been measured before its
+register is needed for a check. We test each tick for collisions.
+Including data preparation, the number of tick intervals up to final
+destructive readout is $1+(r-1)T+\Delta+b$, with $b=7$ or 9.
+Readout noise is always applied. We charge no further idle interval
+after the final measurement.
+
+\input{selective}
+
+\begin{figure}[tb]
+\centering
+\includegraphics[width=\linewidth]{figures/hardware.pdf}
+\caption{Cost per stored logical qubit at matched circuit distance and
+$r=d$. The green series uses unflagged extraction with period seven,
+including the parity-dependent order at $d=22$. The two dedicated series use the
+nine-tick clock. The rotated patches have $2d^2-1$ physical qubits
+and $6d+1$ ticks. These are direct-gate costs with no routing.}
+\label{fig:hardware}
+\end{figure}
+
+\begin{table}[tb]
+\centering\small
+\caption{Costs for an integer number of copies storing $K$ logical
+qubits. $V$ is the physical qubit count times the tick count. Our
+schedule is the green series of Fig.~\ref{fig:hardware}. The prior
+weight-five codes here use recycled flags, minimizing their footprint
+among the tested schedules at full distance.}
+\label{tab:footprint}
+\begin{tabular}{@{}rr rrr rrr r@{}}
+\toprule
+& &\multicolumn{3}{c}{This work}&\multicolumn{3}{c}{Prior, recycled}&Rotated\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-8}
+$d$ & $K$ & Qubits & Ticks & $V$ & Qubits & Ticks & $V$ & Qubits\\
+\midrule
+\rowsfrom{generated/footprint.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:footprint} summarizes the multi-copy qubit-tick volumes.
+At the score maximum, an unflagged block uses 792 qubits.
+At 157 ticks the translated order attains 20 and a parity-dependent
+order attains 21. One extra tick gives distance 22, at a cost of
+$125\,136$ qubit-ticks per block. At this same distance, dedicated,
+shared and recycled flags use 1,188, 990 and 792 qubits and
+respectively 202, 311 and 354 ticks. The selective clock uses 792
+qubits for 226 ticks. The shortest bare clock reduces volume by
+$47.9\%$ relative to dedicated flags and $30.1\%$ relative to
+selective flags. These savings assume arbitrary
+pairwise connectivity and unit-cost measurement slots. They give no
+bound on the volume after layout or on the time to run the decoder.

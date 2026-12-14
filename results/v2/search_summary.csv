@@ -1,0 +1,27 @@
+run,search,unit,inputs,filter,passed,retained
+q1,quartets 1,draws,1280000000,quartets,5002,1215
+q2,quartets 2,draws,1920000000,quartets,55918,5023
+multi,cyclic multi-root,draws,207960000,completion,29303337,4696
+multi,bivariate,draws,207960000,completion,30584903,4694
+regular,square,draws,1853200000,completion,43683868,5508
+regular,rectangular,draws,71136000,completion,238,8
+broad,short cycles,draws,4456841616,completion,225214066,42508
+irregL,multiple edges,draws,297600000,completion,2166886,9135
+irregL,irregular,draws,97385476,completion,131058,876
+mask1,"mask, double",draws,21125487,"joined, no fours",15703339,68
+mask1,"mask, random",draws,60396636,"joined, no fours",45601026,5624
+mask1,"mask, ring",draws,6072080,"joined, no fours",5067350,1032
+mask1,"mask, sparse",draws,4085165918,"joined, no fours",3147711794,7220
+coverL,prime lifts,draws,561423563,"joined, no fours",397938451,54904
+ringB+patch,Smith lifts,draws,216328482,"joined, no fours",152482787,51824
+cover5a,mask generation,assignments,293827598,covers,1003023,61314
+irregular,low degrees,graphs,2769816,simple + doubled attempts,2768388,9512
+shape,row bases,graphs,1309194,viable bases,5525,642
+lowdegree,simple irregular,completions,232716,irregular,232408,5871
+leaf2,two doubled edges,assignments,44286084,arc test,8235538,575009
+csp1+csp1_3,csp1,last-level visits,764822490,quartets,26001622,765294
+anti1,anti1,last-level visits,80034761,quartets,885449,699513
+six10,six10,last-level visits,928073106,quartets,32422276,69848
+parallelA,parallelA,last-level visits,1879764032,six-site test,6762,6237
+parallelB,parallelB,last-level visits,103025642,six-site test,10236683,70972
+four_lower+four_patch+four_last,four lower,last-level visits,12050665137,six-site test,2041989,191947

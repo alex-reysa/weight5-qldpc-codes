@@ -1,0 +1,30 @@
+\section{Scope and implications}
+The finite optimum and the cost of error correction answer different
+questions. At $d=18$ the eight-logical product needs 720 physical
+qubits with its best unflagged order. Eight rotated patches need
+5,176. At $d=22$ the six-logical product needs 792 physical qubits
+with either selective flags or no flags. The bare schedule reduces
+the period from ten ticks to seven by varying the extraction order
+within a fibre. The savings matter for reliability. Consider one
+block ($K=6$) at $p=0.003$ in the $Z$ basis with SI1000-inspired
+noise. The estimated risk per round is $4.58\times10^{-2}$ with
+selective flags and $5.92\times10^{-4}$ without. The simultaneous
+interval for the decrease is $[0.0437,0.0467]$ using the global
+bands of Section~\ref{sec:grid}. Both circuits have distance 22.
+The schedules change the number of noisy locations and the
+structure of the decoding problem at the same time.
+
+Three restrictions define the result. The algebraic proof fixes a
+vertical factor of equal cycles. The horizontal array in the score
+theorem can be rectangular and irregular. In the masked
+$\code{252}{6}{16}$, the submatrices on data sites of degree two
+in a given sector still describe cycles. The incidences of the
+cubic array vary within each cycle. This extra freedom suffices to
+exceed the first optimum. Whether a connected weight-five code
+can reach $Q=8$ in the larger window remains open. The circuit certificates cover
+specific finite memory schedules. They do not prove fault-tolerant
+logical gates or real-time operation. Finally, arbitrary pairwise
+connectivity and fast reset are material assumptions. A useful
+hardware comparison would include routing, latencies and a fixed
+end-to-end failure target. The archive and the supplied generators
+make these further comparisons possible without rerunning the search.

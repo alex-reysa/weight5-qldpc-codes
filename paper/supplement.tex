@@ -1,0 +1,104 @@
+\section{Search accounting and replay}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/census.pdf}
+\caption{Coverage of the comparison set. (a) All 4,996 records in
+Ref.~\cite{archive}, with all 45 contributions superimposed.
+The rectangle marks $100\le n\le420$, $d\ge12$. Of the 953
+archived entries at check weight at most five, 49 lie inside
+(squares). Coincident points overlap. (b) Scores for all 953
+and the same contributions. The vertical line indicates the
+distance cutoff, the horizontal line the best archive score
+above or at this cutoff. The labelled triples are $(n,k,d)$.}
+\label{fig:census}
+\end{figure}
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Worker totals before deduplication. For the sampling rows,
+pass means the configured completion threshold, or connectivity and
+the same-type four-cycle test for masks. Retained is before local
+filtering. For low degrees we count input graphs and attempted double
+expansions, then irregular supports plus double expansions. Row bases
+give viable bases and their completions. Simple irregular counts
+all row completions, the irregular subset and the retained supports
+before isomorphism tests. The doubled-edge row counts pairs of
+repeated incidences with two free shifts. The pass count uses
+explicit vertical fillings. The last six rows count
+visits to the final search depth. The first three use the quartet
+test for the pass count and the last three use the six-site test.
+Overlapping reruns, including one repeated parallel search, are
+reported as work. Canceled workers contribute no rows. The final six
+backtrack labels (\texttt{csp1}, \texttt{anti1}, \texttt{six10},
+\texttt{parallelA}, \texttt{parallelB}, and \texttt{four lower}) denote
+the symmetry-reduced exhaustive passes over the quartet and six-site
+projection bounds of Section~\ref{sec:ceiling} and
+Appendices~\ref{app:high}--\ref{app:sign}.}
+\label{tab:budget}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule Search & Unit & Inputs & Pass & Retained\\\midrule
+\rowsfrom{generated/budgets.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+The companion code, exact distance certificates, Stim circuits, and
+reproduction archive are publicly released at
+\url{https://github.com/alex-reysa/weight5-qldpc-codes}.
+The command \texttt{.venv/bin/python verify\_results.py} replays the
+algebraic, distance, circuit, statistical and packaging checks from
+local inputs. In \path{results/v2/}, \path{generators.json} stores
+uncompressed shifts, \path{frontier.csv} gives both search node
+counts and the archive comparison, and the accompanying worker
+manifests record the distributed point and reduction artifacts. As a cross-check,
+\path{minimum_length.csv} gives the least data length $N(k,d)$
+over all listed blocks through 420 sites encoding \emph{at least}
+$k$ qubits at distance \emph{at least} $d$. An empty set gives
+$N=\infty$. We independently recover both frontiers as the triples
+$(N(k,d),k,d)$ where this value is strictly smaller than
+$\min\{N(k+1,d),N(k,d+1)\}$. The log documents
+failed attempts and replacement jobs. Search and sampling records
+are audited offline. New random samples are not required to check
+counts or confidence limits.
+
+For a separate check of the typeset data, run
+\begin{center}
+\texttt{.venv/bin/python src/v2/read\_tables.py 396 6 22}
+\end{center}
+from the project root. This reads the tables in the manuscript
+source and writes the two check matrices as one JSON object
+suitable for QEDist. It supplies no distance or witnesses.
+With no arguments the reader compares all printed arrays, including
+the masked and matching constructions, against the released binary
+checks. The accompanying \path{mc/seed_index.csv} under
+\path{results/v2/} maps each experimental seed to a worker, a
+line of data and hashes of both the circuit and the packed results.
+
+\paragraph{Independent circuit audit.}
+A second program, \path{src/v2/audit_timeline.py}, reads the
+released Stim text without invoking the scheduling functions.
+It tracks each ancilla from reset to measurement, recovers the
+check supports from their CX directions and data contacts, and
+checks flag pairings. For each $X$ and $Z$ ancilla lifetime pair
+it counts, modulo two, the shared data sites touched first by the
+$X$ ancilla. Odd parity would induce an unwanted CX from that
+ancilla to the $Z$ ancilla. All parities vanish. The program also
+recovers the detector history from absolute measurement indices,
+checks the logical span by elimination, and tests the channel
+and location of each noise instruction. The resulting counts are
+in \texttt{results/v2/circuit/}\allowbreak\texttt{resource\_counts.csv}.
+
+\paragraph{Computational setting and provenance.}
+The distributed searches, partitioned exclusions and memory trials
+ran on Linux x86-64 cloud workers. The local verification
+used Apple silicon. Stim sampling can vary across processors or
+software versions for a fixed seed. The archived trials include
+the software versions and individual failure bits so that the
+numerical analysis can be repeated without regenerating those draws.
+The replay rebuilds the circuits and checks their hashes, decodes
+the stored bit strings and recomputes the statistics. It does not
+repeat the Monte Carlo decoding. AI research and coding assistants
+(OpenAI Codex / GPT-6 and Antigravity) assisted with the construction
+search, proofs, implementation, independent audit, data analysis, and
+preparation of this manuscript; all mathematical results, exact
+distance certificates, circuits, and statistical tables were
+independently verified.

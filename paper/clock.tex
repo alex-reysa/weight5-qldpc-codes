@@ -1,0 +1,127 @@
+\section{Selective and unflagged clocks}\label{app:clock}
+Apply Table~\ref{tab:clock} to the matrices of
+Appendix~\ref{app:gen}. Within a fibre let $u$ be the cyclic index of
+the check. For a $Z$ row, the two cycle interactions use data indices
+$u,u+1$ in the corresponding left fibre and precede the three
+cubic interactions in the right half. For $X$ the three cubic
+interactions in the left half precede cycle indices $u,u-1$ in the
+right. For each cubic column fibre the matrix row specifies a unique
+data site. With ancilla reset at time $t$, bare data CXs use offsets
+$1,2,3,4,5$ with measurement at offset 6. With a flag they use
+$1,3,4,5,7$ with measurement at offset 8. The flag occupies offsets
+1 through 7 inclusive, with CXs at 2 and 6. For an $X$ check use
+the syndrome ancilla as control and a flag prepared and measured
+in $Z$. For a $Z$ check reverse the direction and use an $X$ flag.
+
+\begin{table}[ht]
+\centering\small
+\caption{Each entry gives the start offset and the three cubic
+column indices, in time order. Stars mark flagged fibres. Both
+indices and offsets start at zero.}
+\label{tab:clock}
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{@{}rc*{9}{c}@{}}
+\toprule $L$ & Type & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\midrule
+\rowsfrom{generated/clocks.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/clock.pdf}
+\caption{One period and its overlap for $\code{396}{6}{22}$.
+The horizontal axis counts ticks from the start of the first round.
+Each coloured box acts on $L$ checks in parallel. The dashed line
+marks the start of the next copy. Each flag is reset on the first
+data CX and read on the last.}
+\label{fig:clock}
+\end{figure}
+
+Figure~\ref{fig:clock} illustrates one period and its overlap for
+$\code{396}{6}{22}$. To allocate registers, repeat these offsets every ten ticks. Assign
+each interval in order of start time to the least recently occupied
+bank of $L$ registers, requiring its previous readout to be strictly
+earlier. If a new bank were needed, all other banks would be live
+at its start. This proves optimality for this interval list. The
+replay tests all data and ancilla collisions, the order of operations
+on each data qubit and the two memory boundaries. It requires no
+constraint solver. The resulting footprints are 756 qubits for 216
+ticks at $L=21$ and 792 qubits for 226 ticks at $L=22$.
+
+\paragraph{Order strings for the masked example.}
+For each type number the 21 fibres using the residue-first order
+in Appendix~\ref{app:gen}. For fibre $i$, sort the five data indices
+of row $6i$ into increasing order and label them 0 through 4.
+For row $6i+u$ translate each data index $6j+v$ to
+$6j+((v+u)\bmod 6)$. Repeat the entries of Table~\ref{tab:maskclock}
+every $T$ ticks. Use the same reset and measurement offsets and
+interval allocation as above, with a pool of 42 banks of six qubits.
+For $T=7$ there are 113 ticks containing CXs in the 16-round
+circuit. A tick can contain CXs from more than one check lifetime.
+
+\begin{table}[ht]
+\centering\small
+\caption{Masked $\code{252}{6}{16}$ schedules. Column $j$ gives
+the reset offset and five interaction labels for fibre $i+j$.
+A star adds the two flag interactions, leaving the displayed
+data order unchanged. The durations are 116 and 181 ticks at
+$r=16$ and both use 504 physical qubits.}
+\label{tab:maskclock}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rcr*{7}{c}@{}}
+\toprule $T$ & Type & $i$ & 0 & 1 & 2 & 3 & 4 & 5 & 6\\\midrule
+\rowsfrom{generated/mask-clocks.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Alternating order at length 396.}
+Split each fibre of length 22 into its even and odd sites, in that
+order. The coordinate $22j+2u+b$ becomes $11(2j+b)+u$. Apply this
+permutation to the data and the checks. Within each half the new
+fibre index is $2j+b$. As for the mask, sort the five neighbours of
+the first check of a fibre and translate their positions cyclically
+with the check. Here the translation has length 11. Repeat the
+following bare orders every seven ticks. The first table gives
+the distance-21 schedule with seven CX slots.
+\begin{center}\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}cr*{6}{c}@{}}
+\toprule Type & $i$ & 0 & 1 & 2 & 3 & 4 & 5\\\midrule
+\rowsfrom{generated/parity-clock.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+Column $j$ gives the reset and order for fibre $i+j$.
+To obtain the alternative staggered clock use the identical five
+interactions per row, combining the last three of $Z$ with the first
+three of $X$, and the last two of $X$ with the first two of the
+next $Z$. Separate all reset and readout layers from CXs.
+
+The next table gives the distance-22 schedule. It uses eight CX
+slots, with reset offsets from zero to three. Consecutive rounds
+share one slot on disjoint qubits.
+\begin{center}\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}cr*{6}{c}@{}}
+\toprule Type & $i$ & 0 & 1 & 2 & 3 & 4 & 5\\\midrule
+\rowsfrom{generated/full-clock.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Three residue classes at length 378.}
+Here $21j+3u+b$ becomes $7(3j+b)+u$, for $b=0,1,2$.
+Use this relabelling on both data and checks. Sort neighbours at
+$u=0$ and translate modulo seven within each resulting fibre.
+The following clock gives the reset offset and bare order for
+each fibre $i+j$. It has period seven, a ten-tick span and no flags.
+\begin{center}\footnotesize
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular}{@{}cr*{9}{c}@{}}
+\toprule Type & $i$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8\\\midrule
+\rowsfrom{generated/ternary-clock.tex}
+\bottomrule
+\end{tabular}
+\end{center}

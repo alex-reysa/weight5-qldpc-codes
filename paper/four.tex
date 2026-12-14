@@ -1,0 +1,78 @@
+\section{A period-four obstruction on the Desargues graph}\label{app:period4}
+The preceding obstruction fixed one generator and left the period
+free. Here we can vary all its shifts if we restrict the period.
+\begin{proposition}
+Take any shifts on the Desargues support with $L=20$. A single
+matching modification from Appendix~\ref{app:move} invariant under
+simultaneous translation by four cannot give distance 20 or more.
+\end{proposition}
+\begin{proof}
+Label the columns by pairs and the rows by triples of five letters,
+with incidence given by inclusion. Equivalently, label a row by
+the pair it omits. In these coordinates the support is symmetric.
+For each letter $i$, the four pairs containing $i$ give a kernel
+word. Its six shared rows give the edges of $K_4$. In the other
+sector take the four triples omitting $i$.
+In either orientation fix the order of the four vertices, and
+zero the three differences on the star of the first vertex by
+changing origins. Let $h$ be the remaining three differences.
+The twelve incidences have four binary marks apiece. At each
+vertex and time exactly one of its three incidences is marked.
+The two incidences on an edge cannot be marked at the same row
+time. We may ignore the third incidence of that row for now.
+
+\paragraph{Local restrictions.}
+Use the distance inequality in Appendix~\ref{app:move} on
+logical words of the parent. For one site at each of the four
+vertices, join the two images in each row by a shortest arc.
+If the total arc length is $b$, at most $\lfloor(8+b-20)/2\rfloor$
+of the four marks may hit those arcs. Test both choices at a tie.
+Up to a common translation there are $20^3$ inputs. In particular
+$D_{G,20}(h)\ge12$ is necessary, leaving 140 classes of triples
+under permutations of the four vertices. Also use the two ends
+of a length-ten interval at each vertex, filling with the sum of
+the two translated intervals in each row. Complement a nonempty
+subset of the three chord rows. These are logicals because the
+corresponding three coordinate vectors are independent modulo
+the image of the projection. The verifier checks this directly.
+For fill weight $b$, the cap on hits is now
+$\lfloor(16+b-20)/2\rfloor$. Both tests include all four common
+time residues. Enumerating the Boolean assignments leaves 1,433
+patterns in 40 classes, of which 1,412 have least period four.
+
+\paragraph{Agreement on intersections.}
+For distinct letters $i,m$ the first star at $i$ and the opposite
+star at $m$ share a six-cycle. With the other letters denoted by
+$j,k,l$ in increasing order it has the traversal
+\[
+ ij,\ ijk,\ ik,\ ikl,\ il,\ ilj,\ ij .
+\]
+Record its net shift modulo 20 and, for each start phase modulo
+four, the six marks read while moving along its labelled edges.
+Keep the resulting four columns of marks up to simultaneous cyclic
+rotation. This is independent of all origin choices. On the dual
+side reverse the time coordinate, so a primal edge from $t$ to
+$t+v$ starts in dual time at $-t-v$. Both stars must give the same
+record when read in the displayed direction.
+
+Restore all orders within the local tables. Requiring every
+intersection record to occur on both sides leaves 1,224 ordered
+rows per side. Equating the twenty records across the ten stars
+gives 5,448 solutions. We may permute the four remaining letters
+at the first star, leaving 255 solutions to check. The replay also
+checks the reduction explicitly on all 5,448. Gauge the 30 shifts
+on a spanning tree. The $20\times11$ matrix of net shifts on the
+remaining incidences has an eleven-row minor of determinant one.
+Thus the records determine at most one voltage vector in this
+gauge. Try the four choices of initial phase for each six-cycle,
+requiring identical marks on every shared incidence. Four solutions
+have no completion, 242 have one, and nine have four.
+
+The 278 resulting matrices have explicit nontrivial operators of
+weight 14 in four cases and 16 in the other 274. These are only
+upper witnesses. The proof replay in
+\path{src/v2/period_four_check.py} checks them by binary elimination.
+It compares two local clause constructions, a table join with a
+Boolean encoding, and two independent methods of completing the
+phases. Periods not dividing four remain outside this proposition.
+\end{proof}

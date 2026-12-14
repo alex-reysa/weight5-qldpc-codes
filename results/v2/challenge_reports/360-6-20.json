@@ -1,0 +1,324 @@
+{
+ "hash": "67fa6ab4da7a3a869658c5f9fa580c3ee299ca298ac632b639618049c1d7b94e",
+ "seed": 195347,
+ "name": "[[360,6,20]] weight-five cyclic lifted product",
+ "checks": [
+  {
+   "check": "schema_valid",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "check": "qubit_indices_in_range",
+   "ok": true,
+   "detail": "max index 359, n=360"
+  },
+  {
+   "check": "no_repeated_qubits_in_a_check",
+   "ok": true,
+   "detail": "rows with repeats: []"
+  },
+  {
+   "check": "tanner_connected",
+   "ok": true,
+   "detail": "Tanner graph has 1 connected component(s)"
+  },
+  {
+   "check": "stabilizer_group_connected",
+   "ok": true,
+   "detail": "stabilizer group splits into 1 independent block(s) on disjoint qubit sets (sizes 360)"
+  },
+  {
+   "check": "css_commutation",
+   "ok": true,
+   "detail": "H_X H_Z^T = 0 over GF(2)"
+  },
+  {
+   "check": "k_matches_claim",
+   "ok": true,
+   "detail": "computed k=6, claimed 6"
+  },
+  {
+   "check": "k_at_least_1",
+   "ok": true,
+   "detail": "computed k=6; a submission must encode >= 1 logical qubit"
+  },
+  {
+   "check": "check_weight_is_ldpc",
+   "ok": true,
+   "detail": "max check weight 5"
+  },
+  {
+   "check": "family_in_vocabulary",
+   "ok": true,
+   "detail": "lifted-product"
+  },
+  {
+   "check": "novelty_in_vocabulary",
+   "ok": true,
+   "detail": "unknown"
+  },
+  {
+   "check": "distance_X_witness",
+   "ok": true,
+   "detail": "weight=20 (claim 20), in_ker=True, nontrivial=True"
+  },
+  {
+   "check": "distance_X_exact_flagged",
+   "ok": true,
+   "detail": "exact claim accepted as upper_bound pending server certification"
+  },
+  {
+   "check": "distance_Z_witness",
+   "ok": true,
+   "detail": "weight=20 (claim 20), in_ker=True, nontrivial=True"
+  },
+  {
+   "check": "distance_Z_exact_flagged",
+   "ok": true,
+   "detail": "exact claim accepted as upper_bound pending server certification"
+  },
+  {
+   "check": "d_matches_min_side",
+   "ok": true,
+   "detail": "min earned side = 20, claimed d = 20"
+  },
+  {
+   "check": "local_hadamard_css_images",
+   "ok": true,
+   "detail": "1 local-Hadamard image(s) of this CSS code filed with it, so a Hadamard-relabelled copy collides with it whichever code_type it is submitted under"
+  },
+  {
+   "check": "distance_not_refuted",
+   "ok": true,
+   "detail": "no lighter logical in 8000 RIS trials (seed 195347)"
+  }
+ ],
+ "ok": true,
+ "computed": {
+  "code_type": "CSS",
+  "n": 360,
+  "rank_HX": 177,
+  "rank_HZ": 177,
+  "k": 6,
+  "max_check_weight": 5,
+  "weight_class": "weight-6",
+  "diagnostics": {
+   "tanner_girth": {
+    "X": 8,
+    "Z": 8
+   },
+   "weight_profile": {
+    "X": {
+     "row": {
+      "min": 5,
+      "max": 5,
+      "mean": 5.0
+     },
+     "column": {
+      "min": 2,
+      "max": 3,
+      "mean": 2.5
+     }
+    },
+    "Z": {
+     "row": {
+      "min": 5,
+      "max": 5,
+      "mean": 5.0
+     },
+     "column": {
+      "min": 2,
+      "max": 3,
+      "mean": 2.5
+     }
+    }
+   },
+   "trapping_sets": {
+    "max_size": 3,
+    "candidate_cap": 2000000,
+    "X": {
+     "complete_through_size": 3,
+     "counts": [
+      [
+       1,
+       2,
+       180
+      ],
+      [
+       1,
+       3,
+       180
+      ],
+      [
+       2,
+       2,
+       180
+      ],
+      [
+       2,
+       3,
+       1080
+      ],
+      [
+       2,
+       4,
+       540
+      ],
+      [
+       3,
+       2,
+       180
+      ],
+      [
+       3,
+       3,
+       3240
+      ],
+      [
+       3,
+       4,
+       5940
+      ],
+      [
+       3,
+       5,
+       2700
+      ],
+      [
+       3,
+       6,
+       1080
+      ],
+      [
+       3,
+       7,
+       180
+      ]
+     ]
+    },
+    "Z": {
+     "complete_through_size": 3,
+     "counts": [
+      [
+       1,
+       2,
+       180
+      ],
+      [
+       1,
+       3,
+       180
+      ],
+      [
+       2,
+       2,
+       180
+      ],
+      [
+       2,
+       3,
+       1080
+      ],
+      [
+       2,
+       4,
+       540
+      ],
+      [
+       3,
+       2,
+       180
+      ],
+      [
+       3,
+       3,
+       3240
+      ],
+      [
+       3,
+       4,
+       5940
+      ],
+      [
+       3,
+       5,
+       2700
+      ],
+      [
+       3,
+       6,
+       1080
+      ],
+      [
+       3,
+       7,
+       180
+      ]
+     ]
+    }
+   },
+   "row_space_intersection_dimension": 2
+  },
+  "sector_distances": {
+   "X": {
+    "upper": 20,
+    "lower": null,
+    "exact": false,
+    "witness_weight": 20,
+    "refuted_to": null
+   },
+   "Z": {
+    "upper": 20,
+    "lower": null,
+    "exact": false,
+    "witness_weight": 20,
+    "refuted_to": null
+   },
+   "d": {
+    "upper": 20,
+    "lower": null,
+    "exact": false
+   }
+  },
+  "locality_class": "unrestricted",
+  "flags": {
+   "css": true,
+   "stabilizer": false,
+   "locality_class": "unrestricted",
+   "modular": false
+  }
+ },
+ "earned_distance": {
+  "X": {
+   "value": 20,
+   "tier": "upper_bound"
+  },
+  "Z": {
+   "value": 20,
+   "tier": "upper_bound"
+  },
+  "d": {
+   "value": 20,
+   "tier": "upper_bound"
+  }
+ },
+ "signature": {
+  "hash": "c84dd0f3ef9431cf",
+  "n": 360,
+  "k": 6,
+  "d": 20
+ },
+ "fingerprint": "57ba79cf6dee73b6",
+ "css_equivalent": {
+  "of": "css",
+  "images": 1,
+  "enumeration_capped": false,
+  "fingerprints": [
+   "1cc4c921981f4f53"
+  ],
+  "signatures": [
+   "c84dd0f3ef9431cf"
+  ]
+ }
+}

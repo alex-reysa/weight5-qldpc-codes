@@ -1,0 +1,153 @@
+\section{Rectangular and irregular arrays}\label{app:irregular}
+\begin{theorem}\label{thm:all}
+Consider \eqref{eq:product} with arbitrary positive array dimensions,
+arbitrary binary circulant blocks, $k>0$, $d\ge12$, and
+$100\le n\le n_*$ ($n_*=300$ or $420$). Suppose the post-cancellation
+incidence graph of $F$ is connected (equivalently, the Tanner graph is
+connected for $L\ge2$) and every check weighs at most five. The two
+maxima of Theorem~\ref{thm:optimal} ($Q\le6$ for $n\le300$ and
+$Q\le22/3$ for $n\le420$) hold without any regularity assumption.
+\end{theorem}
+\begin{proof}
+We may assume $L\ge2$. At $L=1$ the vertical blocks vanish, and
+if $k>0$ a coordinate outside one of the two images gives a
+weight-one logical. Cancel identical monomials first. Write $F$ for the nonnegative array
+counting the remaining incidences and $M=F\bmod 2$. Row and column
+sums of $F$ are at most three. Write $p=a+b$, $r=\rk M$,
+$k=p-2r$, $n=pL$. In testing a putative strict improvement choose
+\[
+ q=\begin{cases}6 & n\le 300,\\22/3&n>300,\end{cases}\qquad
+ g=\max\{12,1+\lfloor\sqrt{qn/k}\rfloor\}.
+\]
+We need $k>0$, $g\le L$ and $p\le35$. The regular case is complete
+by Theorems~\ref{thm:optimal} and~\ref{thm:multigraph}.
+
+\paragraph{Multiple windings.}
+For a connected occurrence graph as in Lemma~\ref{lem:gauge},
+let $1\le j<L$, $f=\gcd(j,L)$, and place the first difference of
+\[
+ b_c(t)=\left\lfloor (jt-c)/L\right\rfloor\bmod 2,\qquad c\in f\Z
+\]
+on each marked horizontal occurrence, choosing its own phase $c$.
+The difference is periodic of weight $j$. A pair of shifted functions
+also has periodic sum, which fills the two endpoint sets. Its cost
+is $|c'-c+j\delta|_{2L}$. Indeed, $jt$ visits every multiple of $f$
+modulo $L$ exactly $f$ times in one period. For a nonnegative phase
+difference at most $L$ the floors differ on exactly that many sites.
+Translation by $L$ complements the function.
+
+For odd $j$, the horizontal parity word is unchanged, so every arc
+can be complemented independently. For even $j$, the functions
+themselves are periodic. The fill just described gives a boundary,
+and we add a mask of full fibres nonzero in $\coker M$. A mask on
+chords maps to the XOR of their row coordinates, also when several
+pairs occur in one row. Applying tree integration to the phases gives
+the bounds
+\begin{align*}
+ j\text{ odd}\quad &d_Z\le jw+f D_{G,L/f}\bigl(jG\delta/f\bigr),\\
+ j\text{ even}\quad &d_Z\le jw+f D_{G,2L/f}\bigl((jG\delta+Lu)/f\bigr).
+\end{align*}
+The even case uses the eligible chord mask $u$. Taking any subset
+of these tests is valid. We use both orientations and test only
+windings capable of improving the current bound.
+
+\paragraph{Simple irregular supports.}
+First let $F=M$. Choose $a\le b$ by transposition. The connected
+row basis argument of Appendix~\ref{app:high} gives $b\le2r+1$.
+There are 101 eligible $(r,a,b)$, all with $r\le7$. Generate connected
+basis graphs with degrees one to three on both sides. Complete the
+basis by multisets of nonzero words of weight at most three in its
+span, requiring all column sums at most three. In both projected
+kernels test connected occurrence graphs on distinct sites. For a
+tree the cap is $w$, for one independent cycle it is
+$w+\lfloor L/2\rfloor$, and for twins incident to three common rows
+use the three-point bound. Among 23,379 basis inputs this gives
+232,408 irregular completions before deduplication and 5,871 after
+these tests, representing 300 different graphs.
+
+There remain 1,424 graph and circumference pairs. For each projected
+word with at most three independent cycles, maximize the smaller of
+the winding bounds over its residue table. One table below $g$ rules
+out the pair. This leaves 38 cases on eight graphs. We enumerate
+the shifts using partial sums as in Appendix~\ref{app:sign}, up to
+simultaneous negation. Of $12\,459\,641$ assignments, 4,836 survive
+adding a repeated pair of occurrences and testing tree fills or
+small graph metrics. For larger tables, taking steps along one
+generator before filling by the identity columns reduces this to 54.
+Two extra pairs leave 25, each excluded by a saved short logical
+checked for zero syndrome and nonmembership in the boundary space.
+
+\paragraph{Irregular supports with doubles.}
+A triple incidence is again impossible for $k>0$. Deleting doubles
+from $F$ leaves $M$. Each double is part of a matching, since it
+uses two of the three available incidences at both endpoints.
+First suppose $M$ has no isolated vertices. Each component has at
+least one degree-one vertex. For a component of rank $r_i$ with
+$p_i$ vertices the growth argument in Appendix~\ref{app:multiple}
+gives $2r_i\le p_i\le4r_i$. Applying the integer score test with
+$p\le4r$ leaves $r\le7$. To enumerate a possible component require
+also $2(r-r_i)\le p-p_i\le4(r-r_i)$ for some retained total.
+The same connected basis procedure gives 34,826 component types
+over 92 dimension and rank triples.
+
+For a projected word in a single component a doubled incidence on
+a marked leaf simply adds a loop to the occurrence graph. Initially
+allow a loop at every leaf. A missing loop is covered by setting its
+displacement to zero. Even masks in this step use only the original
+chords. Elementary and winding bounds leave 3,203 then 1,408 types.
+Try unordered multisets of these components at the allowed totals,
+in both orientations up to simultaneous transposition. There are
+5,490 choices with enough leaves to connect their components.
+
+A leaf in either part has a bit recording whether its coordinate
+is nonzero in the corresponding cokernel. Assign each leaf one of
+three states. It can be unmatched, matched to a zero coordinate,
+or matched to a nonzero one. In the last case include the single
+loop mask in the winding test and cap by $2+L-a$ for gap $a$ as in
+Appendix~\ref{app:multiple}. Run these tests for every projected word
+used on its side. Leaves at a common neighbour are interchangeable.
+For the surviving assignments count the matched leaves by the two
+endpoint bits. The $2\times2$ count matrices must be transposes
+on the two sides. Only 75 choices including circumference pass.
+Try all bijections within those four groups, discarding triples
+and disconnected graphs. Of 462 restorations, 168 are irregular.
+They reduce to nine shapes. Repeating the winding bounds, now
+allowing all pairings on the selected sites and up to two additional
+pairs, leaves one shape.
+
+If $M$ has an isolated vertex, a single horizontal site there
+gives $d\le1+\lfloor L/2\rfloor$, transposing as needed. Two isolated
+vertices matched together form the $1\times1$ array $F=(2)$ ($n=2L$,
+$k=2$, $H_X=[I+P^a\mid I+P]$), which has $d^2\le2L$ by Minkowski's
+theorem on the two-dimensional shift lattice (hence $Q=2d^2/(2L)\le2<6$).
+Otherwise each
+is attached to a distinct leaf, so $p\le8r$ by the previous count
+on nontrivial components. The integer bounds leave only $r=1$ in
+this case. A connected rank-one binary matrix is complete bipartite,
+and the required leaf makes it a star. Try stars with one to three
+leaves and all possible attachments. The same tests leave just one
+additional shape.
+
+\paragraph{Two short chains.}
+The last shapes, up to relabelling and transposition, are
+\[
+ F_2=\begin{pmatrix}1&2\\2&0\end{pmatrix},\qquad
+ F_5=\begin{pmatrix}
+ 1&1&0&0&0\\0&0&1&2&0\\0&0&1&0&2\\
+ 2&0&0&1&0\\0&2&0&0&1
+ \end{pmatrix}.
+\]
+Let $b=1,2$ respectively count the arms. In $F_2$ start on the
+second column. In $F_5$ start on the first two columns, aligning
+their endpoints in the first row. Filling the doubled pairs directly
+in either orientation shows that every shorter gap is at least
+$h=g-b-(b-1)\lfloor L/2\rfloor$ if $d\ge g$. Instead, for each arm
+place two horizontal sites on the connecting column to cancel the
+two endpoints. The last row then has four sites at translates of
+$0,a,c,a+c$, where $a,c$ are the two successive gaps. Pairing
+diagonally costs $|a+c|_L+|a-c|_L\le L-2h$. The initial projected
+word persists. Thus $d\le3b+b(L-2h)<g$, the last integer comparison
+holding at all 61 remaining circumferences for $F_2$ and six for $F_5$.
+The two exhaustive replays are \path{src/v2/low_result.py} and
+\path{src/v2/leaf_proof.py}.
+\end{proof}

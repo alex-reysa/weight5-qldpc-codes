@@ -1,0 +1,122 @@
+\section{Full-duration memory simulations}
+\label{sec:mc}
+\subsection{Matched comparisons}
+Each trial samples the entire $r=d$ circuit with Stim 1.16.0,
+including initial preparation, all syndrome rounds and final data
+readout. We use both memory bases separately. A trial fails when
+the decoded mask differs in any bit from the measured logical mask.
+No trial is rejected based on flags. We decode the relevant CSS sector
+without conditioning on the other sector. This discards potentially
+useful correlations.
+
+At distances 15, 16, 18, 19, 20 and 22 we compare against weight-five
+codes that each encode four logical qubits in 180, 192, 240, 264, 288
+and 420 data qubits, respectively~\cite{archive,lin,lee,cruz}. We use the actual archived
+checks, including the mixed-monomial bivariate bicycle at length 420.
+The eight-logical comparison at $d=14$ uses the earlier 300-qubit
+code. At $d=12$ we include the weight-six Gross code~\cite{gross}.
+All use our extraction and decoder conventions. In particular the
+Gross experiment here does not reproduce the circuit and decoding
+protocol in Ref.~\cite{gross}. We add rotated patches of the same
+distance for every comparison. Table~\ref{tab:circuits} identifies
+where bare controls lose distance. We do not count these as
+distance-matched comparisons. For the 396-qubit code, even its bare
+curve uses 22 rounds.
+
+\paragraph{Channels.}
+Let $p$ run over $0.8,1,1.5,2,3,4,5$ in units of $10^{-3}$. Each CX
+is followed by a two-qubit depolarizing channel with total nonidentity
+probability $p$. In the standard channel the preparation and readout
+bit flip probabilities are both $p$. Idle sites undergo independent
+one-qubit depolarization at $p$ in each tick. We also implement an
+SI1000-inspired channel~\cite{si} for direct CX and native $X,Z$
+resets and readouts. Preparation flips occur at $2p$, readout flips
+at $5p$, and the idle rate is $p/10$. In a tick containing a reset or
+measurement, apply a further independent $2p$ depolarization to each
+idle qubit. A qubit busy with a CX in that tick is active. This
+explicit clock, with no routing or basis-change gates, is an adaptation
+of SI1000. The noise convention is common to all code families.
+
+Table~\ref{tab:locations} illustrates why counting idle locations
+alone can mislead under the second channel. Shared flags expose
+the data to more than twice as many idle ticks as dedicated flags,
+but fewer of those ticks coincide with resets or measurements.
+In the 158-tick unflagged schedule, every idle data site sees
+the additional channel. In all three bare schedules a live syndrome
+ancilla is busy on every tick from reset to readout.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4.5pt}
+\caption{Physical locations for one 22-round $\code{396}{6}{22}$
+memory. Each row has 43,560 CXs between data and check ancillas.
+Flag CX counts the additional two-qubit gates. The last two
+column pairs count idle qubit-ticks, then the subset coinciding
+with a reset or measurement (MR) elsewhere. An ancilla is live
+between its reset and readout. Idle faults before the next reset
+of an unused register have no effect.}\label{tab:locations}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& & & & &\multicolumn{2}{c}{Data idle}&\multicolumn{2}{c}{Live ancilla idle}\\
+\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Clock & $d_{\rm circ}$ & Qubits & Ticks & Flag CX & All & MR & All & MR\\
+\midrule
+\rowsfrom{generated/locations.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Decoder.}
+For each undecomposed DEM column $j$ use its error probability $p_j$
+and prior log likelihood ratio $\log((1-p_j)/p_j)$. We run at most
+30 parallel iterations of normalized min-sum belief propagation
+(BP), scaling the check-to-variable messages by 0.8. At each check
+use the minimum absolute incoming message from the other neighbours,
+with sign given by their product of signs and the observed syndrome.
+The first hard decision with consistent syndrome is retained.
+If none succeeds, ordered statistics decoding (OSD) takes over
+\cite{bp}. We sort by increasing \emph{signed} posterior log
+likelihood ratio, breaking ties in column order. Take successive
+independent columns until they span the syndrome, solve on the
+selected columns and set the others to zero. This is OSD-0.
+We verify every returned syndrome. The implementation uses double
+precision, vectorized across shots, with fused contraction disabled.
+
+A paired sensitivity experiment uses the same syndrome and observable
+samples for OSD-0 and three combination sweeps. On fallback, extend
+the independent set to a basis of the column space. For order $j=2,3,4$
+try all singleton nonpivot activations and all pairs among the first
+$j$ nonpivots, solving the pivot variables again. Compare candidates
+by $\sum_{i:e_i=1}-\log p_i$, including the order-zero solution.
+Calibration against \texttt{ldpc} 2.4.1 on rotated memories of
+distances 3, 5 and 7 gave identical corrections on 384 of 384 trials
+for each order, including 175 fallbacks. The other 512 calibration
+trials timed larger instances without a reference decoder. Neither
+group contributes to the curves. This finite test does not establish
+bitwise equivalence for larger decoders. A single-precision pilot
+disagreed with the reference and was excluded.
+
+\subsection{Rates and uncertainty}
+For $h$ failures in $N$ trials set $\widehat P=h/N$. To store the same
+$K$ logical qubits with a code of dimension $k$, use $c=K/k$
+independent copies. Choose $K$ as the least common multiple in that
+comparison, hence 6, 8, 12 or 24. We report
+\begin{equation}\label{eq:round}
+ \widehat P_{\rm any}=1-(1-\widehat P)^c,\qquad
+ \widehat p_L=1-(1-\widehat P)^{c/d}.
+\end{equation}
+The single-block result sets $c=1$. The second expression defines
+a constant per-round risk giving the observed end-of-memory error.
+It assumes no temporal independence in the sampled circuit. A large
+failure probability can saturate the block measurement. Neither
+a fitted threshold nor an asymptotic exponent follows from a
+finite-window slope.
+
+We use fixed shot counts within each experiment. Pilot trials guided
+the allocation and are excluded from the estimates. Every cell has
+a seed list and packed per-trial failure bits. Apply the monotone
+map in \eqref{eq:round} to the two-sided 95\% Clopper--Pearson
+endpoints of the one-block probability. We also provide Wilson
+intervals in the data files. These intervals are pointwise. At zero
+observed failures the exact one-block upper endpoint is
+$1-0.025^{1/N}$. We plot the transformed limit and retain zero as
+the estimate. We do not add pseudocounts.

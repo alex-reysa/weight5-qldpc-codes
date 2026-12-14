@@ -1,0 +1,272 @@
+\input{generated/study}
+\subsection{Time, qubits and reliability}\label{sec:rates}
+Of \studycertified{} code and schedule combinations certified at
+both durations, \studypreserving{} preserve the data distance.
+We simulated \studyconfigurations{} combinations, including
+\studytestedfull{} at full distance, each in two bases and two
+channels at seven probabilities. The
+\studycells{} cells account for \studytrials{} independent memory
+trials, ranging from \studyminimum{} to \studymaximum{} trials per
+cell. No failures were observed in \studyzero{} cells. At least
+one trial succeeded in every cell. These totals exclude
+pilots, calibration and the paired experiment below. Comparisons that reuse a
+control count it once. The ancillary supplement \path{anc/curves.pdf}
+(included in the companion repository as \path{paper/curves.pdf})
+gives every curve, including the shorter-distance bare controls.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/memory-z.pdf}
+\caption{$Z$ memories using conventional extraction. At $d=15$ the
+codes have 300 and 180 data sites. At $d=22$ they have 396 and 420.
+The rotated patches and dedicated-flag controls have full circuit
+distance. The prior bare controls have distances 13 and 20, and
+the conventional bare 396-site memory has distance 20. The bars
+are pointwise 95\% exact intervals. A downward arrow starts at the
+upper limit for zero observed failures. We spread only the arrows
+horizontally, in legend order, around their nominal probabilities.
+Lines join positive estimates at the actual probabilities. The
+next three decoding figures use the same conventions.}
+\label{fig:memoryz}
+\end{figure}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/memory-x.pdf}
+\caption{$X$ memories comparing the two 360-site products to
+the 240- and 288-site controls, respectively. Conventional bare
+extraction preserves distances 18 and 20 on the two products.
+On the prior codes it gives 16 and 18. Counts include one copy of
+the first product or two copies of the second, and two or three
+copies of the respective control.}
+\label{fig:memoryx}
+\end{figure}
+
+The curves in Figures~\ref{fig:memoryz} and~\ref{fig:memoryx}
+change the schedule while keeping the code and memory duration
+fixed. To compare at full circuit distance, we choose for each
+code the shortest \emph{simulated} clock with $d_{\rm circ}=d$,
+breaking ties by qubit count and then schedule identifier.
+This choice uses circuit certificates and resource counts alone.
+The clock label in Table~\ref{tab:shortest} therefore need not
+match the conventional schedule in the figures. We include all eleven distances.
+Every distance has a patch comparison. Seven have a prior weight-five
+block and one has the weight-six Gross reference compiled under our
+generic two-flag schedule (174 ticks; not the depth-seven unflagged
+schedule of Ref.~\cite{gross}).
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4.7pt}
+\caption{Shortest simulated full-distance schedules at $p=0.003$,
+with all copies counted. The last four columns are $10^3\widehat p_L$
+in the two memory bases. SI denotes the SI1000 adaptation. An upper
+limit uses a pointwise interval. LP denotes a cyclic product. The
+number after LP or Prior gives the data length of one block. Gross
+denotes the weight-six $\code{144}{12}{12}$ code under our generic
+two-flag schedule (174 ticks, two flags per check; not the depth-seven
+schedule of Ref.~\cite{gross}).}
+\label{tab:shortest}
+\begin{tabular}{@{}rrllrrrrrr@{}}
+\toprule
+& & & & & & \multicolumn{2}{c}{Standard} & \multicolumn{2}{c}{SI}\\
+\cmidrule(lr){7-8}\cmidrule(l){9-10}
+$d$ & $K$ & Block & Clock & Qubits & Ticks & $X$ & $Z$ & $X$ & $Z$\\
+\midrule
+\rowsfrom{generated/shortest.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the 120 rates in Table~\ref{tab:shortest} we additionally form
+simultaneous intervals by replacing $0.05$ with $0.05/120$ in the
+exact binomial construction. The union bound gives at least 95\%
+coverage for the whole table, even with shared controls. We order a
+pair only when the intervals are disjoint. In the 28 comparisons to
+earlier weight-five blocks, the product has lower risk in
+\studyreferencebelow{} cases and higher risk in \studyreferenceabove{}.
+Against patches the product has lower risk in \studypatchbelow{}
+cases and higher risk in \studypatchabove{}. The remaining
+\studypatchoverlap{} patch comparisons are unresolved.
+
+The product is below its weight-five control in both bases and both
+channels at $d=15,16,18,19,20,22$. All four reversals occur at
+$d=14$, where the prior 300-site code has a 101-tick schedule
+and we sampled the 280-site product only on slower clocks.
+For example, under standard noise in the $X$ basis, the prior
+code has 7 failures in 8,192 trials on that short clock. At 129
+ticks its count is 714 in 32,768, close to the product's 759 in
+32,768. A secondary check at equal time using the simultaneous intervals
+of Section~\ref{sec:grid} leaves all four orderings unresolved.
+Thus the table compares available implementations. It cannot
+isolate a code effect from a scheduling effect.
+
+At $d=12$ and $K=24$ the two Gross blocks (under our generic two-flag
+schedule, 174 ticks) use 1,152 qubits
+with two flags per check. The three product blocks use 1,440
+qubits but finish 63 ticks sooner. The Gross control has higher
+risk in all four cases with this decoder. Against patches, the
+products have higher risk in all four cases at each of distances
+12, 13, 14 and 17. These are exactly the distances where our
+shortest sampled product uses the conventional clock.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/period-z.pdf}
+\caption{Position-dependent orders for the two largest-distance
+six-logical products, $Z$ memory. Bare 7 is the conventional order
+on an overlapped clock. Bare, full uses one extra tick per experiment
+and restores distances 21 and 22. The 157-tick order labelled Bare, 21
+reaches 21 on the 396-site code. The full-distance order in the top
+row has period three. The distinct period-seven minimizer of the
+number of changed checks was certified separately.}
+\label{fig:periodz}
+\end{figure}
+
+At $d=22$, two copies of the 396-site code use 1,584 physical
+qubits, compared with 3,780 for three dedicated-flag controls
+and 11,604 for twelve patches. Their respective qubit-tick costs
+are $250\,272$, $763\,560$ and $1\,543\,332$.
+The direct gate model does not charge for bringing distant sites
+together. Under standard noise the product has three failures in
+32,768 single-block trials in each basis. The per-round estimate
+at $K=12$ is $8.32\times10^{-6}$ with pointwise 95\% interval
+$[1.72,24.3]\times10^{-6}$. The simultaneous intervals separate
+it from the prior code but overlap those of the patches. Under
+the SI1000 adaptation the counts rise to 370 and 424, giving
+$1.03\times10^{-3}$ and $1.18\times10^{-3}$. In each basis the simultaneous
+interval lies below that of the corresponding patch. Figure~\ref{fig:periodz} shows
+why an increase in certified distance need not produce a visible
+improvement in a finite sample.
+
+\paragraph{Finite-window slopes.}
+For two physical error rates $p_1<p_2$ we take the difference of
+the log risks in \eqref{eq:round} divided by $\log(p_2/p_1)$.
+Using 97.5\% pointwise exact intervals $[l_i,u_i]$, a conservative
+95\% interval for this secant has endpoints
+$\log(l_2/u_1)/\log(p_2/p_1)$ and
+$\log(u_2/l_1)/\log(p_2/p_1)$. These are marginal intervals for
+individual slopes. At the boundaries we omit the point slope and
+retain one-sided information in the data. Table~\ref{tab:slopes}
+uses $p_1=0.002$ and $p_2=0.004$. The supplementary tables also
+include $[0.0015,0.003]$ and the entire simulated range. The slope
+can flatten when the decoder approaches random guessing.
+For the 396-site product, the SI1000-inspired slopes are 12.56
+and 11.69. Under standard noise no failures were observed at
+$p=0.002$ in either basis. Only the lower confidence limits
+6.01 and 5.94 are finite for this window.
+
+\begin{table}[tbp]
+\centering\scriptsize\setlength{\tabcolsep}{3.0pt}
+\caption{Secants of the matched risks on logarithmic axes, with
+conservative 95\% intervals. Codes and clocks follow the product
+rows of Table~\ref{tab:shortest}. A dash denotes a boundary estimate.}
+\label{tab:slopes}
+\begin{tabular}{@{}rlrrrr@{}}
+\toprule
+$d$ & Block & Standard $X$ & Standard $Z$ & SI $X$ & SI $Z$\\
+\midrule
+\rowsfrom{generated/slopes.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The 252-site mask at distance 16}
+The dimension of the mask is six. Comparing with an eight-logical
+product and a four-logical reference therefore requires $K=24$.
+We reuse the observed single-block outcomes with the new copy
+counts. This secondary comparison has its own family of 24
+simultaneous intervals at $p=0.003$, using $0.05/24$.
+Table~\ref{tab:maskcomp} includes unflagged, selective-flag and
+dedicated-flag orders on the same data qubits.
+Figure~\ref{fig:mask16} follows the risks across the full range
+of physical error rates.
+
+The unflagged mask has lower risk than either of its flagged
+alternatives in all four settings at $p=0.003$. It also beats the
+192-site control and the patches in all four. The 320-site
+product uses 96 fewer physical qubits for the same 24 logical
+qubits. It has lower risk than the mask under the SI1000 adaptation
+in both bases. Their standard-noise intervals overlap. Thus the
+best score through 300 sites has a material advantage over the old
+four-logical block, while increasing the individual block size to
+320 sites improves the packing of this workload.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{4.2pt}
+\caption{Distance 16 at $K=24$ and $p=0.003$. The first three rows
+use the 252-site mask. Mask 7 is unflagged, Cycle 11 reuses flags,
+and Mask flag 9 assigns each check a flag. Volume is qubits times
+ticks. Rates use the units of Table~\ref{tab:shortest}.}
+\label{tab:maskcomp}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& & & & & \multicolumn{2}{c}{Standard} & \multicolumn{2}{c}{SI}\\
+\cmidrule(lr){6-7}\cmidrule(l){8-9}
+Memory & Copies & Qubits & Ticks & Volume & $X$ & $Z$ & $X$ & $Z$\\
+\midrule
+\rowsfrom{generated/mask-comparison.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/mask-16.pdf}
+\caption{Memories with $d_{\rm circ}=16$ and $K=24$, comparing
+the two 504-qubit schedules for the mask with the 320-site
+unflagged product, the 192-site dedicated-flag control and
+rotated patches. Physical counts in the table include all copies.}
+\label{fig:mask16}
+\end{figure}
+\FloatBarrier
+
+\subsection{Simultaneous comparisons over the entire grid}\label{sec:grid}
+As an additional sensitivity check we assign a two-sided error
+probability of $0.05/3\,556$ to each distinct production cell.
+We apply \eqref{eq:round} to its two exact limits for each required
+copy count. Subtracting opposite limits gives a simultaneous
+interval for each difference. This single family permits comparisons
+across all seven physical error rates, independent of which cells
+share a reference. This is an analysis of the existing trials.
+The panels and clocks were developed over several experiments.
+
+\begin{table}[tbp]
+\centering\footnotesize\setlength{\tabcolsep}{5.7pt}
+\caption{Comparisons across the seven physical probabilities and
+two bases. $N$ counts comparisons per channel. Lower and higher
+refer to the risk of the first memory. An overlap leaves its
+ordering unresolved. The upper rows compare codes at common $K$.
+The lower rows compare unflagged extraction with the indicated
+alternative on one block of the same code. All rows match circuit
+distance. Gross uses the generic two-flag 174-tick schedule of
+Table~\ref{tab:shortest}.}\label{tab:grid}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Standard} & \multicolumn{3}{c}{SI1000 adaptation}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+Comparison & $N$ & Lower & Overlap & Higher & Lower & Overlap & Higher\\
+\midrule
+\rowsfrom{generated/grid.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The equal-time check at $d=14$ above uses the same global
+limits and is separate from Table~\ref{tab:grid}. The first
+three rows of the table compare the shortest
+simulated full-distance product clocks with the corresponding
+controls in Table~\ref{tab:shortest}. The fourth compares the
+unflagged mask with the three other codes in Table~\ref{tab:maskcomp}.
+The lower rows use the products at $(n,k)=(300,8),(360,8),(360,6),
+(378,6),(396,6)$ and the 252-site mask. Each has a dedicated,
+shared and recycled schedule. The last row uses the selective
+clocks at 252, 378 and 396 sites only. The 1,204 comparisons
+share observations, so their counts describe the chosen grid
+and do not represent independent votes.
+
+The products have lower risk than prior weight-five blocks in
+84 of 196 comparisons and higher risk in 17, again all at $d=14$.
+The other 95 intervals include zero. The same-code comparisons
+favour unflagged extraction in 306 of 588 cases. The remaining
+282 are unresolved. No interval favours a flagged schedule here.
+The restriction to codes with a known full-distance unflagged order
+is essential. For instance, the 420-site prior block does not
+have such an order in our data.

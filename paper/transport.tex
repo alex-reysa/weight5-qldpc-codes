@@ -1,0 +1,94 @@
+\section{Reading cycle maps from the binary checks}\label{app:transport}
+The four constructions outside the scalar family admit a common
+description. It can be recovered even if the row and data labels
+are lost.
+
+Suppose that $H_X=[A\ D]$ and $H_Z=[E^T\ C^T]$ describe a connected
+code in which $A,C$ have all row and column weights three and $D,E$
+have all row and column weights two. Regard $D$ and $E$ as the
+vertex-by-edge boundary matrices of disjoint cycles of lengths
+$m_i$ and $\ell_j$, respectively, all at least four. Then
+\[
+                  A E=D C .
+\]
+In block $(i,j)$ the columns of $A$ have common parity $U_{ij}$
+and the rows of $C$ have common parity $V_{ij}$. Indeed summing over
+the vertices of $i$ annihilates $D$, and summing over the edges of
+$j$ annihilates $E$. If there are $a$ and $b$ cycles, respectively,
+then
+\[
+                 k=a+b-\rk U-\rk V.
+\]
+The check dependencies in the two sectors are constant on cycles
+and then satisfy the equations of $U^T$ and $V$, respectively.
+
+\begin{proposition}
+Suppose every column of $U$ and every row of $V$ has weight three.
+Then $U=V$ is a simple cubic support and all cycles have the same
+length $L$. Each incidence is a map of circles traversing the target
+once, in either direction, with steps in $\{0,1,2,3\}$. If no mixed
+intersection contains two horizontal sites, every step is one and
+the code belongs to the class with independent reflections.
+\end{proposition}
+\begin{proof}
+The parity assumption exhausts the three ones of each column of
+$A$ and row of $C$. Thus in a block with $U_{ij}=1$, each column
+has exactly one hit. Were $V_{ij}=0$, the block of $C$ would
+vanish. Then $AE=DC$ forces all these hits into the same row,
+impossible as $\ell_j>3$. Interchanging the sides proves equality.
+Counting ones in row and column blocks gives
+\[
+          3m_i=\sum_{j\sim i}\ell_j,\qquad
+          3\ell_j=\sum_{i\sim j}m_i .
+\]
+At a maximum all neighbours must attain the same maximum.
+Connectivity proves the first assertion.
+
+Write $f(t)$ for the row hit of column $t$ of an occupied block
+of $A$. Column $t$ of the corresponding block of $C$ gives a set of
+at most three edges with boundary $f(t)+f(t+1)$, in vertex notation.
+It is the empty set when the endpoints coincide. Otherwise it is
+one of the two arcs between them. These edge sets partition the
+target cycle since the block has row weight one. Traversing them
+in order therefore gives a closed tour using each edge once. Its
+nonempty arcs have a common orientation. A zero step would put
+two adjacent horizontal sites on a common $X$ check, and those sites
+also share a $Z$ check. Excluding this case forces all steps to be
+positive and thus equal to one. The edge images then agree with the
+vertex images, with the one-step offset for reversed orientation.
+\end{proof}
+
+The verifier \path{src/v2/cycle_transport.py} extracts both sets of
+cycles, both parity matrices and every edge image. For the four
+examples one can orient all tours positively. In fact $f(t)-t$
+takes at most two consecutive integer values in a lift to the line.
+Subtract the smaller value to get a binary mark at each incidence.
+The resulting matrix of marks, placed at the original endpoints,
+is a perfect matching in each case. The checks reconstructed by
+Appendix~\ref{app:move} agree after explicit permutations of
+both row sets and of the data. The step counts, in order from zero
+to three, are
+\[
+\begin{array}{r|rrrr|r}
+ n&0&1&2&3&\text{period of marks}\\ \hline
+126&42&105&42&0&3\\
+144&24&168&24&0&6\\
+162&24&195&24&0&27\\
+252&126&126&126&0&3
+\end{array}
+\]
+For a shorter alternative to the masks of
+Appendix~\ref{app:mask}, the parent shifts $A_{ij}=P^{e_{ij}}$
+and matching digits $m_j$ of Appendix~\ref{app:move} are
+\[
+\begin{array}{c|c|c}
+ n & (e_{ij}) & (m_0,m_1,m_2)\\ \hline
+126&\begin{pmatrix}0&16&7\\16&0&16\\4&16&0\end{pmatrix}
+      &(\mathtt{212},\mathtt{020},\mathtt{101})\\[5pt]
+144&\begin{pmatrix}0&18&3\\21&0&18\\12&21&0\end{pmatrix}
+      &(\mathtt{220002},\mathtt{001110},\mathtt{112221})
+\end{array}
+\]
+Use $L=n/6$ and the digit indexed by $t$ modulo the indicated period.
+The files in \path{results/v2/search/cycle_maps.json} give the
+permutations back to the archived checks.

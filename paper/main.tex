@@ -1,0 +1,156 @@
+\ifx\XeTeXrevision\undefined\pdfoutput=1\fi
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,textwidth=6.55in,textheight=9.0in,headheight=14pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,graphicx,booktabs,array}
+\usepackage{microtype,xcolor,fancyhdr,fancyvrb,placeins}
+\usepackage{hyperref}
+\usepackage{xurl}
+\definecolor{ink}{HTML}{142A43}
+\definecolor{cite}{HTML}{006373}
+\hypersetup{colorlinks=true,linkcolor=ink,citecolor=cite,urlcolor=cite,
+ pdftitle={Weight-five quantum LDPC codes from cyclic products and masked lifts},
+ pdfauthor={Alejandro Rey Sanchez}}
+\urlstyle{tt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\footnotesize\sffamily\color{ink}Weight-five quantum LDPC codes}
+\fancyhead[R]{\footnotesize\sffamily\color{ink}Cyclic products and masked lifts}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{.25pt}
+\setlength{\parindent}{1.3em}
+\setlength{\textfloatsep}{14pt plus 4pt minus 4pt}
+\setlength{\floatsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.90}
+\renewcommand{\bottomfraction}{.85}
+\renewcommand{\textfraction}{.09}
+\renewcommand{\floatpagefraction}{.78}
+\setcounter{topnumber}{3}\setcounter{bottomnumber}{2}
+\setlength{\emergencystretch}{1.1em}
+\raggedbottom
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\code}[3]{[\![#1,#2,#3]\!]}
+\DeclareMathOperator{\rk}{rank}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\coker}{coker}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\ax}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\makeatletter
+\newcommand{\rowsfrom}[1]{\@@input{#1}}
+\makeatother
+\input{generated/totals.tex}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries\color{ink} Weight-five quantum LDPC codes\\[4pt]
+from cyclic products and masked lifts\par}
+\vspace{9pt}
+{\normalsize Alejandro Rey Sanchez\footnote{Independent researcher. Code, exact dual-solver certificates, Stim circuits, and reproduction archive: \url{https://github.com/alex-reysa/weight5-qldpc-codes}.} \quad $\cdot$ \quad 14 December 2026\par}
+\end{center}
+\begin{abstract}
+We determine the maximum score $Q=kd^2/n$ for connected cyclic
+lifted products with check weight at most five and one scalar
+factor $1+x$. For distance at least 12 and block length between
+100 and 300, the maximum is 6, attained by $\code{300}{8}{15}$.
+Extending the length limit to 420 raises the maximum to $22/3$,
+attained by $\code{396}{6}{22}$. A period-three change of incidences
+gives a masked circulant code $\code{252}{6}{16}$ with score $128/21$,
+exceeding the first optimum. We construct short logical operators
+by solving small integer cycle problems and enumerating the remaining
+cases. The proof allows rectangular arrays, irregular degrees and
+sums of shifts. For simple cubic supports we also study independent
+cycle reflections and minimum lengths at fixed dimension $k\ge6$.
+
+Two independent algorithms certify both Pauli distances of \nfront{}
+codes that displace \ndrop{} of \nprior{} frontier triples in a
+4,996-code archive. The two-logical codes cover every distance from
+12 through 26. For eight logical qubits, unflagged extraction on $2n$
+qubits preserves every distance from 12 through 19.
+With six logical qubits, unflagged schedules preserve distances
+16, 21 and 22 on 504, 756 and 792 qubits in 116, 151 and 158 ticks,
+respectively, assuming direct gates. For the 396-site code,
+translation-invariant orders in our model require flags on at least
+a third of the checks. A parity-dependent order eliminates all flags
+and needs only one extra tick over the shortest bare clock.
+
+We compare full-duration memories under two noise models in
+over 276 million trials. At physical error probability 0.003,
+we match logical capacity and circuit distance. Simultaneous
+95\% intervals for per-round risk favour the product schedules in
+24 of 28 comparisons with earlier weight-five codes. The four
+reversals occur at distance 14. Against rotated surface codes the
+outcome depends on the schedule and noise model.
+\end{abstract}
+
+\section{Introduction}
+A quantum code with $\code{n}{k}{d}$ parameters stores $k$ logical
+qubits in $n$ data qubits. The score $Q=kd^2/n$ measures the reduction
+in data qubits relative to $k$ rotated surface patches of distance $d$.
+It ignores syndrome ancillas, extraction time and decoding failures.
+We ask how far $Q$ can be raised subject to a small check weight, then
+measure the cost of extracting those checks.
+
+The weight-five two-block group-algebra census of G.~Lee~\cite{lee}
+extends through 300 data qubits. Its $\code{288}{4}{20}$ gives
+$Q=50/9$, the largest reported value at weight at most five and $d\ge12$
+in our pinned comparison~\cite{archive}. Our $\code{280}{8}{14}$ gives
+$Q=5.6$ and our $\code{300}{8}{15}$ gives $Q=6$. The latter improves
+the score by 8\% and gains one distance unit over the two-block
+$\code{300}{8}{14}$ at equal length and dimension. Moving selected
+incidences on the Fano plane gives $\code{252}{6}{16}$. Its score of
+$128/21$ improves on $50/9$ by $9.71\%$, trading four units of distance
+for two more logical qubits and 36 fewer data qubits. Our
+$\code{396}{6}{22}$ improves on $50/9$ by 32\%. This is also a $1.85\%$ improvement
+over the $Q=7.2$ of an earlier
+$\code{360}{8}{18}$ in this project. We include three earlier parameter
+points, converted to the same convention and recertified here.
+
+The key simplification is that a weight-two vertical factor reduces
+to cycles. A horizontal word can then be closed by vertical paths whose
+residual lengths are governed by a much smaller graph. Both short
+horizontal words and cycles representing the complementary logical
+classes matter. The result is a constructive upper bound for every
+assignment in a finite product family. It also explains why simply
+searching more voltages in this family cannot reach $Q=8$ in our window.
+The proof leaves open other complexes and extraction schedules.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figures/frontier.pdf}
+\caption{Finite comparison to the archive in Ref.~\cite{archive}.
+(a) Reported scores of the 49 eligible entries and the certified
+constructions, coloured by $k$. The dashed line is $50/9$.
+(b) Best distance within each length budget for $k=6$ (squares)
+and $k=8$ (triangles). Each dashed curve allows archive entries
+encoding \emph{at least} that many qubits, even below distance 12.
+All 4,996 entries were screened. Archive distances are treated as
+reported, including upper bounds.}
+\label{fig:front}
+\end{figure}
+
+\input{construction}
+\input{ceiling}
+\input{experiments}
+\input{circuit}
+\input{decoding}
+\input{observations}
+\input{paired}
+\input{discussion}
+\FloatBarrier
+\appendix
+\input{parallel}
+\input{highk}
+\input{dihedral}
+\input{irregular}
+\input{generators}
+\input{four}
+\input{transport}
+\input{triangles}
+\input{clock}
+\input{supplement}
+\FloatBarrier
+\input{references}
+\end{document}

@@ -1,0 +1,32 @@
+{
+ "configurations": 127,
+ "cells": 3556,
+ "trials": 276692992,
+ "zero": 880,
+ "saturated": 0,
+ "minimum": 8192,
+ "maximum": 1048576,
+ "certified": 137,
+ "preserving": 115,
+ "testedfull": 108,
+ "reference": {
+  "below": 24,
+  "above": 4,
+  "overlap": 0
+ },
+ "gross": {
+  "below": 4,
+  "above": 0,
+  "overlap": 0
+ },
+ "patch": {
+  "below": 17,
+  "above": 16,
+  "overlap": 11
+ },
+ "mask": {
+  "below": 16,
+  "above": 2,
+  "overlap": 2
+ }
+}

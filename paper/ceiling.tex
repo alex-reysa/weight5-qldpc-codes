@@ -1,0 +1,235 @@
+\section{A finite score optimum}
+\label{sec:ceiling}
+\begin{theorem}\label{thm:optimal}
+Restrict \eqref{eq:product} to connected simple cubic projections with
+one cyclic shift per incidence. Among codes with $k>0$, $d\ge12$ and
+$100\le n\le n_*$, the maximum of $Q=kd^2/n$ is
+\[
+ \begin{array}{c|cc}
+ n_* & 300 & 420\\ \hline
+ \max Q & 6 & 22/3\\
+ \text{attained at} & \code{300}{8}{15} & \code{396}{6}{22}.
+ \end{array}
+\]
+\end{theorem}
+This is a computer-assisted statement about a specified finite family.
+Appendices~\ref{app:multiple} and~\ref{app:irregular} extend the maxima
+to arbitrary rectangular arrays of circulants with checks of weight
+at most five. Appendix~\ref{app:sign} allows independent cycle
+reflections on simple cubic supports. General masked pair partitions and products with
+unequal vertical orbit lengths lie outside the proof.
+
+\paragraph{Step 1. Bound and enumerate the projections.}
+Let $u=s-\rk M$, so $k=2u$ and $Q=ud^2/(sL)$.
+Proposition~\ref{prop:homology} gives $12\le L\le210/s$, hence
+$3\le s\le17$. Call identical rows or identical columns twins.
+If there are no twins, restrict the $s$ columns to a basis of $r$
+rows. They remain distinct and nonzero. At most $r$ have weight one,
+so $3r\ge2s-r$. This gives $u\le\lfloor s/2\rfloor$.
+For twins at $s>3$, two columns or two rows must meet in exactly two
+positions. Indeed, the three neighbours of identical rows have one
+other neighbour apiece; if all three other neighbours coincide the
+component is $K_{3,3}$, and otherwise two of those three columns have
+distinct third neighbours and therefore meet in exactly the two twin
+rows. Start a row basis (transposing if necessary)
+with two rows meeting in two positions. They cover four columns. Grow
+the covered set along the connected graph, adding an independent row
+each time a new column is reached. Each such row adds at most two
+columns. Again $s\le2r$. The exception is $M=J_3$, with $u=2$.
+
+Twins give a projected word with two sites and three displacements.
+Choose their relative position to minimize the sum of three circular
+distances. Cutting the circle at its largest gap and aligning to the
+middle of the three remaining points gives
+$d\le2+\lfloor2L/3\rfloor$. For each possible $s,u,L$ the integer
+threshold in the computation is
+\begin{equation}\label{eq:gate}
+ g=\max\{12,1+\lfloor\sqrt{q\,sL/u}\rfloor\},\quad
+ q=\begin{cases}6 & 2sL\le300,\\361/50&2sL>300.\end{cases}
+\end{equation}
+The second cutoff is deliberately below $22/3$. If the above bounds
+drop below $g$ there is nothing to test.
+
+In the remaining twin cases $s\le6$. Enumerate triples of column
+indices for each row, fixing two equal rows to $012$ and allowing
+repetition in the sorted tail. In the absence of twins, let $m_i$
+count columns of weight $i$ in the chosen row basis. Enumerate all
+solutions of $\sum m_i=s$, $\sum i m_i=3r$, $i\in\{1,2,3\}$.
+Permute the rows to put singleton columns first on distinct rows
+$1,\ldots,m_1$. Place the remaining distinct two- and three-subsets
+in increasing order within each size, respecting the row sum three.
+Discard dependent bases. Complete to $s$ rows using distinct
+weight-three vectors in their binary span and require all column sums
+three. This includes a basis of every eligible matrix. Check connectivity
+and rank and identify matrices under row and column permutations and
+transpose. The resulting seven supports are in Table~\ref{tab:classes}.
+The verifier repeats the enumeration without a graph catalogue.
+
+\begin{table}[tb]
+\centering\small
+\caption{All projections remaining at the cutoffs in \eqref{eq:gate}.
+Each triple lists one row, with column indices starting at zero. The
+last column counts circumferences that still require testing.}\label{tab:classes}
+\begin{tabular}{@{}rrllr@{}}
+\toprule
+$s$ & $u$ & Row triples & Test & Count\\
+\midrule
+3&2&\texttt{012 012 012}&pair&54\\
+6&3&\texttt{024 024 025 134 135 135}&pair&12\\
+6&2&\texttt{024 025 034 125 134 135}&parallel&17\\
+7&3&\texttt{012 036 045 135 146 234 256}&Fano&16\\
+7&2&\texttt{012 036 045 135 146 235 246}&one quartet&5\\
+9&3&\texttt{012 018 037 158 246 247 356 357 468}&parallel&2\\
+10&4&\texttt{012 045 078 149 167 259 268 347 358 369}&Desargues&3\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Step 2. Twin restrictions.}
+Keep two identical projected columns and the three common rows. This
+$3\times2$ restriction has a gauge with shifts zero on one column and
+$0,a,b$ on the other. A $Z$ cycle in it extends by zero. If it becomes
+a boundary in the large code, coefficients on omitted columns are
+constant on their fibres, because the corresponding horizontal outputs
+vanish. After subtracting the boundary from the two retained columns,
+only full vertical fibres in $\im M$ can remain, supported on the three
+common rows. For $J_3$ their patterns are $000$ and $111$. For the
+six-row twin matrix we verify the same intersection for every twin
+pair on both sides by enumerating its binary image. The pattern $111$
+is already a boundary of the restriction. Thus each nontrivial
+restricted witness remains nontrivial.
+
+Sort the three circular gaps up to rotations and reflection. The
+library has $10\,818$ witnesses over $17\le L\le70$, each verified by
+a syndrome and a span test. Each possible six-row twin case has a
+witness below $g$. For $J_3$, zero the first row and column, leaving four
+residues. Use all six pairs across both orientations and put a
+least-scoring pair first. Enumerate the two remaining offsets and
+remove duplicates under permutations, transposition and reversal.
+All 308 residual assignments have an explicit witness below $g$.
+
+\paragraph{Step 3. Four-site tests.}
+For the seven-row matrix of nullity two, even the largest value of one
+of the combined quartet tables is below $g$ at each eligible $L$.
+For the Fano and Desargues supports the automorphism groups, allowing
+exchange of the two sides, act transitively on the oriented choices of
+a quartet with ordered sites. The computation checks all $14\cdot24$
+and $10\cdot24$ choices, respectively. A four-site score is the minimum
+of the two bounds in Lemmas~\ref{lem:gauge} and~\ref{lem:half}.
+Break ties by the least residue triple under the 24 orderings of
+$K_4$ and simultaneous sign reversal. Some representative has its least
+score and least tie key on the first quartet, in canonical coordinates.
+Use its three chord residues as the first variables, then extend them
+by rows from other quartet forms. The resulting square change of basis
+has an integer inverse, checked by multiplication. As soon as a quartet
+is determined, reject a smaller score or tie key. All surviving
+assignments have short witnesses, $1\,109$ from the initial traversal
+and 40 additional ones. These symmetry reductions need only retain at
+least one representative per orbit.
+
+\paragraph{Step 4. Completion graphs with parallel edges.}
+The remaining six- and nine-row matrices have six quartet tests each.
+Use a checked unimodular basis formed from their cycle coordinates
+and, as needed, the original free labels. Enumerate all residues, testing
+each quartet as soon as its last variable is assigned. Keep lexicographic
+minima under regauged support symmetries and simultaneous sign reversal.
+For each remaining assignment apply the six-site test of
+Lemma~\ref{lem:gauge}, including connected pairings of the multisets.
+We need only valid tests, since discarding a test weakens an upper bound.
+Table~\ref{tab:parallel} reports the uncapped replay. Each survivor
+has a checked short logical, except that five assignments at $s=9,L=22$
+reach the threshold. Here $d\le L$ already gives $Q\le22/3$.
+The exact attainers in Theorem~\ref{thm:optimal} are certified by the
+two procedures in Section~\ref{sec:exact}. This completes the proof.
+\hfill$\square$
+
+\begin{table}[tb]
+\centering\small
+\caption{Counts in the last two projection searches. A six-site test is
+one table lookup. A survivor passes all the applicable upper screens.}\label{tab:parallel}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Projection & Last depth & Quartet passes & Canonical & Survivors\\
+\midrule
+\rowsfrom{generated/parallel.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A separate bound for the rectangular incidence construction}
+\label{sec:rect}
+Suppose $M$ has two ones per column and at most three per row, with a
+connected support and a single shift per incidence. Regard the columns
+as $b$ edges on $a$ vertices. Here $\rk M=a-1$, so $k=b-a+2$.
+The lifted $X$ matrix is a graph incidence matrix with additional
+vertical edges. Each $Z$ row bounds the strip swept by one edge across
+a vertical step.
+
+If the graph contains a simple cycle of length $w\le a$, going around it
+advances the fibre by an integer $\delta$ modulo $L$. The lattice
+generated by $(w,\delta)$ and $(0,L)$ has covolume $wL$. A shortest
+nonzero $\ell_1$ vector has norm at most $\sqrt{2wL}$. Indeed, the open
+diamond of half the minimum radius packs under lattice translation,
+so its area cannot exceed $wL$. Write this vector as
+$(pw,p\delta+qL)$. Traverse the cycle $p$ times and undo the vertical
+displacement by $-(p\delta+qL)$ steps. The projected binary walk is
+nontrivial if $p$ is odd. If $p$ is even then $q$ is odd by minimality.
+Assign each oriented edge the integer carry across the chosen fibre cut,
+using a fixed integer lift for its shift. The sum around every strip
+vanishes, whereas the closed walk has carry $-q$. Reducing modulo two
+detects a non-boundary also in this case. Thus $d^2\le2aL$.
+For a tree, align one site per vertex along the unique paths from a
+root. This gives a transposed projected logical of weight $a$ and
+$d^2\le aL$ by Proposition~\ref{prop:homology}.
+
+For $p_0=a+b$, the cyclic case gives
+$Q\le2a(b-a+2)/p_0$. Since $2b\le3a$, maximizing over the integer
+pairs with $p_0\le25$ or $35$ gives at most $5.6$ or $7.2$, respectively.
+The tree bound gives $Q\le a/p_0$. The two cutoffs on $p_0$ follow from
+$d\ge12$ and $d\le L$. Thus these rectangular incidences cannot beat
+either optimum above.
+
+\subsection{The full curves at fixed dimension}
+\label{sec:curves}
+\begin{theorem}\label{thm:curves}
+Under the hypotheses of Theorem~\ref{thm:optimal}, for each of
+$k=6,8$ the following lists give the smallest block length attaining
+at least distance $d$, in order from $d=12$ through the last feasible
+distance at $n\le420$.
+\[
+\begin{array}{c|l}
+k & n_{\min}(12), n_{\min}(13),\ldots \\ \hline
+6 & 168,196,224,252,280,306,324,342,360,378,396\\
+8 & 240,260,280,300,320,340,360,400
+\end{array}
+\]
+At $n\le300$ there is no such code with $k\ge10$.
+\end{theorem}
+\begin{proof}
+The generator and distance certificates below give attainability.
+For fixed $k=6,8$ replace \eqref{eq:gate} by one plus the largest
+distance on the corresponding list at or below the current length,
+or 12 if the list is still empty. For $k\ge10$ test only $n\le300$
+at threshold 12. The same rank and twin bounds apply.
+The only new twin case requiring enumeration has $(s,r)=(10,5)$.
+Allow repeated rows in the completion of a basis and up to two
+copies of each column. Three identical columns would already form
+a separate $K_{3,3}$ component. Enumerate the number of doubled
+singletons first, then singletons of multiplicity one, followed by
+the two- and three-subsets with repetition. There is no connected
+completion in this case.
+
+The only surviving projections are the six-row twin support, the
+Fano and Desargues supports and the nine-row support in
+Table~\ref{tab:classes}. In the first case the pair witnesses exclude
+every remaining circumference. In the last case only $L=23$ at
+threshold 23 remains, already covered by the six-site enumeration.
+On the other two supports we repeat the quartet enumeration at
+the new thresholds. All $4\,712$ remaining assignments have explicit
+logical witnesses below threshold. The replay in
+\path{src/v2/curve_opt.py} checks these witnesses directly and checks
+that every entry on the two lists is attained.
+\end{proof}
+This assertion optimizes length at fixed dimension. It makes no completeness
+claim for arbitrary weight-five CSS codes or for the other dimensions
+in the empirical Pareto table.

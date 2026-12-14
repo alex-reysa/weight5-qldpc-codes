@@ -1,0 +1,42 @@
+\subsection{Dependence on the decoder}\label{sec:paired}
+At $p=0.003$ and $0.005$ we used 4,096 fresh trials per setting
+on seven codes with both bare and flagged extraction and two
+rotated patches ($d=15,18$). Both channels and both bases give 128
+settings. All four decoders see the same shots within each setting.
+Table~\ref{tab:cs} compares block failures before any replication.
+The fallback was invoked on 522,484 of 524,288 trials.
+
+\begin{table}[ht]
+\centering\small\setlength{\tabcolsep}{5pt}
+\caption{Paired OSD sensitivity. Rescued and spoiled count trials
+changing from failure to success and conversely. Lower and higher
+count settings significant at 5\% by two-sided exact McNemar tests
+with Holm correction across all 384 contrasts. The last column is
+the largest absolute change in percentage points. Totals describe
+this particular mix of experiments.}\label{tab:cs}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+Order & OSD-0 & CS & Rescued & Spoiled & Lower & Higher & Max.\ change\\
+\midrule
+\rowsfrom{generated/cs.tex}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The largest change occurs for the flagged $\code{400}{8}{19}$
+$X$ memory under standard noise at $p=0.003$. The count falls from
+2,264 to 1,120 with CS-2. There are only 21 disagreements between
+CS-2 and CS-4 in the full set of binary failure indicators. Thus
+allowing a combination sweep can matter substantially even when
+raising its order has little effect.
+
+For the two flagged distance-20 memories at $K=12$ and $p=0.003$,
+the $\code{360}{6}{20}$ has lower point estimates than the
+$\code{288}{4}{20}$ in both noise models, both bases and all four decoders.
+At $p=0.005$ the order of the estimates changes with decoder for
+standard $X$ and SI1000-inspired $Z$. These cells are close to
+saturation. A uniform random logical result would already give
+$1-2^{-K/r}$ under the transformation in \eqref{eq:round}.
+We draw no ranking conclusion from those reversals. The primary
+curves quantify OSD-0 performance. This paired check does not
+extrapolate to unsampled combinations of decoder and clock.

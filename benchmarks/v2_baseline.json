@@ -1,0 +1,524 @@
+{
+  "clp_320_8_16": {
+    "components": [
+      320
+    ],
+    "degrees": [
+      5
+    ],
+    "sha256": "422b05c7c366020fc6a9c9a5c463d9fe9988339fb79fdec49a02dfb03621e2f4",
+    "static": {
+      "X": {
+        "coverage": "full",
+        "distance": 16,
+        "excluded_through": 15,
+        "independent_nodes": 2778097,
+        "independent_roots": 40,
+        "qedist_version": "1.0.0",
+        "witness": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87
+        ],
+        "witness_source": "search"
+      },
+      "Z": {
+        "coverage": "full",
+        "distance": 16,
+        "excluded_through": 15,
+        "independent_nodes": 2691110,
+        "independent_roots": 40,
+        "qedist_version": "1.0.0",
+        "witness": [
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247
+        ],
+        "witness_source": "search"
+      }
+    },
+    "weight_one_X": [],
+    "weight_one_Z": [],
+    "weights": [
+      5
+    ]
+  },
+  "clp_320_8_16_small": {
+    "components": [
+      320
+    ],
+    "degrees": [
+      5
+    ],
+    "sha256": "ab892ecc2fa2f2d251e08c3b4ce9a0ce5208a199a61969d771914bc7896cea15",
+    "static": {
+      "X": {
+        "coverage": "full",
+        "distance": 16,
+        "excluded_through": 15,
+        "independent_nodes": 2702238,
+        "independent_roots": 40,
+        "qedist_version": "1.0.0",
+        "witness": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87
+        ],
+        "witness_source": "search"
+      },
+      "Z": {
+        "coverage": "full",
+        "distance": 16,
+        "excluded_through": 15,
+        "independent_nodes": 2655121,
+        "independent_roots": 40,
+        "qedist_version": "1.0.0",
+        "witness": [
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247
+        ],
+        "witness_source": "search"
+      }
+    },
+    "weight_one_X": [],
+    "weight_one_Z": [],
+    "weights": [
+      5
+    ]
+  },
+  "clp_360_6_20": {
+    "components": [
+      360
+    ],
+    "degrees": [
+      5
+    ],
+    "sha256": "e36764c0f835acbc3c78189b3bb57e04099002d296e1d8befbadbb4c342ccf4c",
+    "static": {
+      "X": {
+        "coverage": "full",
+        "distance": 20,
+        "excluded_through": 19,
+        "independent_nodes": 41311523,
+        "independent_roots": 12,
+        "qedist_version": "1.0.0",
+        "witness": [
+          0,
+          3,
+          18,
+          21,
+          36,
+          39,
+          54,
+          57,
+          72,
+          75,
+          90,
+          93,
+          108,
+          111,
+          126,
+          129,
+          144,
+          147,
+          162,
+          165
+        ],
+        "witness_source": "search"
+      },
+      "Z": {
+        "coverage": "full",
+        "distance": 20,
+        "excluded_through": 19,
+        "independent_nodes": 40923503,
+        "independent_roots": 12,
+        "qedist_version": "1.0.0",
+        "witness": [
+          180,
+          183,
+          198,
+          201,
+          216,
+          219,
+          234,
+          237,
+          252,
+          255,
+          270,
+          273,
+          288,
+          291,
+          306,
+          309,
+          324,
+          327,
+          342,
+          345
+        ],
+        "witness_source": "search"
+      }
+    },
+    "weight_one_X": [],
+    "weight_one_Z": [],
+    "weights": [
+      5
+    ]
+  },
+  "clp_360_8_18": {
+    "components": [
+      360
+    ],
+    "degrees": [
+      5
+    ],
+    "sha256": "31a4ccee99314c8a2b2038b2fb02cab404948a85125c7fbf4c5ba4b3e4431e36",
+    "static": {
+      "X": {
+        "coverage": "full",
+        "distance": 18,
+        "excluded_through": 17,
+        "independent_nodes": 16766687,
+        "independent_roots": 40,
+        "qedist_version": "1.0.0",
+        "witness": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98
+        ],
+        "witness_source": "search"
+      },
+      "Z": {
+        "coverage": "full",
+        "distance": 18,
+        "excluded_through": 17,
+        "independent_nodes": 16055267,
+        "independent_roots": 40,
+        "qedist_version": "1.0.0",
+        "witness": [
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          270,
+          271,
+          272,
+          273,
+          274,
+          275,
+          276,
+          277,
+          278
+        ],
+        "witness_source": "search"
+      }
+    },
+    "weight_one_X": [],
+    "weight_one_Z": [],
+    "weights": [
+      5
+    ]
+  },
+  "ibm_144_12_12": {
+    "components": [
+      144
+    ],
+    "degrees": [
+      6
+    ],
+    "sha256": "864c968ec8775cb83373e542655e28c079bd07754955b29a1c6da6623838edd5",
+    "weight_one_X": [],
+    "weight_one_Z": [],
+    "weights": [
+      6
+    ]
+  },
+  "ibm_72_12_6": {
+    "components": [
+      72
+    ],
+    "degrees": [
+      6
+    ],
+    "sha256": "cf63db63682a93742f9685763bfed246671c9deb69acb2b3cbf1d9ce449389fe",
+    "weight_one_X": [],
+    "weight_one_Z": [],
+    "weights": [
+      6
+    ]
+  },
+  "tile_278_18_13": {
+    "components": [
+      278
+    ],
+    "degrees": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sha256": "cb6664cbc0b43691df22be48e96951f9a853bce8b19246ae471426a2b9095a92",
+    "weight_one_X": [],
+    "weight_one_Z": [],
+    "weights": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "tile_333_18_14": {
+    "components": [
+      332,
+      1
+    ],
+    "degrees": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sha256": "6f852e7d64034969344d8afae124ac4b90d8283e4ac299b8463c7c1b3f336aba",
+    "weight_one_X": [
+      219
+    ],
+    "weight_one_Z": [
+      154,
+      158
+    ],
+    "weights": [
+      1,
+      2,
+      3,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "tile_388_18_16": {
+    "components": [
+      388
+    ],
+    "degrees": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sha256": "aebab68bb4e3e6475ff50f257688705f8319089dfe96fa67ce384239ee9d241c",
+    "weight_one_X": [],
+    "weight_one_Z": [],
+    "weights": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "tile_446_18_18": {
+    "components": [
+      446
+    ],
+    "degrees": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sha256": "f54e6f2093d746ff1c72c4a866f07066e7ff5c605f55c50f17737c1a76396eef",
+    "weight_one_X": [],
+    "weight_one_Z": [],
+    "weights": [
+      2,
+      3,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "tile_485_18_19": {
+    "components": [
+      485
+    ],
+    "degrees": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sha256": "bf45686de5b2c8045ca0d898f7b8e6fcaf3bfb5bc291476abd8f6859da004182",
+    "weight_one_X": [
+      44
+    ],
+    "weight_one_Z": [
+      234,
+      484
+    ],
+    "weights": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "tile_486_18_19": {
+    "components": [
+      486
+    ],
+    "degrees": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sha256": "4c133662c45ee5669fbcfd3e5e3664328c01f76081b9e390fedb6a029ae5ce76",
+    "weight_one_X": [],
+    "weight_one_Z": [
+      234,
+      485
+    ],
+    "weights": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  },
+  "tile_496_18_19": {
+    "components": [
+      496
+    ],
+    "degrees": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "sha256": "c334555cda1ff45feb08a5caf8dbb9fe3e2786e3516f5136ca9781fad6deae84",
+    "weight_one_X": [],
+    "weight_one_Z": [
+      238,
+      494
+    ],
+    "weights": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8
+    ]
+  }
+}

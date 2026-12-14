@@ -1,0 +1,63 @@
+\section{The case of at least ten logical qubits}\label{app:high}
+\begin{theorem}\label{thm:high}
+For simple supports as in Theorem~\ref{thm:optimal}, at $k=10$ the
+smallest lengths at distances at least $12,13,14$ are respectively
+$336,390,420$. At $k=12$ the smallest length at distance at least
+12 is 408. No higher dimension, or higher distance for either dimension,
+is possible in the window.
+\end{theorem}
+\begin{proof}
+Write $r=\rk M$. The rank bound of Section~\ref{sec:ceiling} gives
+$10\le s\le17$ and $\lceil s/2\rceil\le r\le s-5$.
+For each size choose the threshold one above the best stated distance
+at that exact dimension up to that length, or 12 if there is none.
+Drop thresholds above $L$. For each remaining $(r,s)$ it suffices to
+enumerate bases of $r$ rows whose union, together with all $s$ columns,
+is connected. Indeed, starting at a row, choose a new row whenever it
+meets the covered set and reaches a new column. This grows an
+independent set until all columns are covered. Completing to a basis
+preserves connectivity. A twin of either orientation is impossible
+whenever $2+\lfloor2L/3\rfloor$ is below threshold.
+
+Generate connected bicoloured graphs on $r+s$ vertices with row
+degree three and column degrees from one to three, requiring distinct
+column neighbourhoods when twins have been excluded. We use
+\texttt{genbg} from nauty~2.8.8 \cite{nauty}. Test binary independence,
+then complete with a sorted multiset of weight-three vectors in the
+span, allowing repetition only when twins remain possible. The replay
+includes a few redundant cases. In 17 rank and size cases it tests
+1,308,009 basis graphs and obtains 354 completions before isomorphism
+reduction. An exchange of the two parts is harmless since we use both
+orientations.
+
+The only projection still requiring voltage tests has $s=14,r=9$.
+It consists of two Fano incidence graphs with one incidence removed
+in each and the exposed endpoints joined across graphs. We must exclude
+$d=L$ at $L=13,14,15$. Consider only the projected four-words within
+one half that avoid its exposed column, and the analogous transposed
+words avoiding the exposed row. There are three of each. The completion
+graphs are $K_4$, and all seven nonzero masks on the chords are
+admissible in the \emph{full} projection. Both conditions are checked
+by enumerating the two kernels.
+
+There are $20-14+1=7$ free labels on this half. Select independent
+quartet coordinates in order, beginning with the three on the first
+quartet. The resulting seven-by-seven transformation has a checked
+integer inverse. Keep those first triples that pass both quartet
+bounds, identifying a residue vector with its negative by taking the
+first component at most $\lfloor L/2\rfloor$. At each subsequent depth
+that completes a quartet, try all extensions and test the newly determined
+quartets. The successive survivor counts are
+\[
+\begin{array}{c|rrr}
+ L &\text{First quartet}&\text{Next depth}&\text{Last depth}\\ \hline
+ 13&183&6201&0\\
+ 14&186&6290&0\\
+ 15&128&3744&0 .
+\end{array}
+\]
+All these are necessary conditions on one half alone. No choices of
+the connecting shifts can repair them. The attaining matrices in the
+generator tables complete the argument. The executable proof is
+\path{src/v2/high_dimension.py}.
+\end{proof}

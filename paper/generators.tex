@@ -1,0 +1,197 @@
+\section{Compact generators}\label{app:gen}
+The \nscalar{} products include the \nproducts{} frontier codes of this
+form and $\code{252}{6}{15}$ and $\code{280}{6}{16}$, which attain
+restricted minima in Theorem~\ref{thm:curves}. Both are dominated by
+the masked $\code{252}{6}{16}$. Use the two tables together.
+Column $j$ of $A$ uses the
+$j$th triple of row letters from its pattern and the $j$th triple of
+exponents from its entry. The row alphabet begins at A for row zero.
+In the exponent alphabet the digits 0--9 precede a--z, then A--Z.
+Repeated row letters add their shifted blocks over $\F_2$. Each matrix
+in \eqref{eq:product} has $sL$ rows and $2sL$ columns. Given the strings
+\texttt{pattern}, \texttt{shifts} and the integer \texttt{L}, the
+following code constructs the checks.
+\begin{Verbatim}[fontsize=\footnotesize]
+import numpy as np, string
+abc = string.digits + string.ascii_lowercase + string.ascii_uppercase
+s = len(pattern.split())
+I = np.eye(L, dtype=np.uint8)
+A = np.zeros((s*L, s*L), dtype=np.uint8)
+for j, (p, t) in enumerate(zip(pattern.split(), shifts.split())):
+    for r, e in zip(p, t):
+        A[(ord(r)-65)*L:(ord(r)-64)*L, j*L:j*L+L] ^= np.roll(I,abc.index(e),0)
+B = np.kron(np.eye(s, dtype=np.uint8), I ^ np.roll(I, 1, axis=0))
+HX, HZ = np.hstack((A, B)), np.hstack((B.T, A.T))
+\end{Verbatim}
+\begin{center}
+\footnotesize\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}rrl@{}}
+\toprule ID & $s$ & Pattern (row letters per column)\\
+\midrule
+\rowsfrom{generated/supports.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{center}
+\fontsize{7.6}{9.25}\selectfont\setlength{\tabcolsep}{3.55pt}
+\begin{tabular}{@{}rrrrrrl@{}}
+\toprule $n$ & $k$ & $d$ & $Q$ & $L$ & ID & Shifts (exponents per column)\\
+\midrule
+\rowsfrom{generated/shifts.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Masked pair partitions}\label{app:mask}
+Read a token below as one \emph{row} of blocks. Its $j$th character
+denotes a shift $P^e$ at column $j$ with the same exponent alphabet
+as in Appendix~\ref{app:gen}. A dot denotes the zero matrix.
+Each row has exactly five entries. At length 126 all nine cross-row
+intersections have size four. At length 144 there are six empty
+intersections, 24 of size two and six of size four. Pairing equal
+shift differences gives commutation. Direct multiplication also
+verifies that every off-diagonal entry of $H_X H_X^T$ and $H_Z H_Z^T$
+over the integers is at most one.
+\begin{center}
+\fontsize{7.6}{10}\selectfont\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}rrrrcl@{}}
+\toprule $n$ & $k$ & $d$ & $L$ & & Circulant block rows \\
+\midrule
+\rowsfrom{generated/masks.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+The degree-two columns of $H_X$ identify the vertical edges of
+\eqref{eq:product} in any presentation obtained by row and data
+permutations. The analogous submatrix of $H_Z$ identifies the
+horizontal cycles. In the two examples there are three cycles on
+each side with 21 and 24 vertices per cycle, respectively. Partition
+the degree-three part of $H_X$ by these cycles. In each example
+six of its nine blocks have nonconstant row weight. Every sum of
+cyclic shifts has constant row weight. This precludes
+\eqref{eq:product} up to permutations of the displayed checks and
+data, even allowing multiple incidences. The result also holds with
+the sectors exchanged. We leave equivalence under general stabilizer
+basis changes open.
+
+\section{Moving endpoints on a matching}\label{app:move}
+One way to vary local shift lengths while preserving the weights
+is to choose a permutation matrix $M_0$ supported on the horizontal
+block $A$. Write $B=B_s$. Transform the data by the involution
+$T=\bigl(\begin{smallmatrix}I&0\\ M_0&I\end{smallmatrix}\bigr)$,
+multiplying $H_X$ by $T$ and $H_Z$ by $T^T$ on the right. The
+new horizontal block is $A+BM_0$, which moves each selected endpoint
+forward by one. On the other side we have $A^T+B^TM_0^T$.
+For simple support this preserves both weight and degree. The
+result can no longer be assumed to commute with the vertical shift.
+
+\paragraph{A period-three matching.}
+There is a short rule for $\code{252}{6}{16}$. On
+$\Z_7\times\Z_{18}$ let a column $(j,t)$ of $A$ have its three
+entries at
+\[
+ (j,t),\qquad(j+1,t+12),\qquad(j+3,t+6).
+\]
+Choose the second, third or first entry of this list for $M_0$
+according as $t\bmod 3$ is $0,1$ or $2$. The three offsets preserve
+this residue, so each row and column is chosen exactly once.
+Simultaneous translations by $(1,0)$ and $(0,3)$ act freely and
+preserve the two check matrices. Their group is cyclic of order 42.
+
+For exact agreement with the indexing of the downloadable checks and
+the circuit tables take $s=7$, $L=18$. The three nonzero blocks
+of column $j$ are $I,P^{a_j},P^{b_j}$ in rows $j,j+1,j+3$ modulo seven.
+Use the following rows of parameters, with zero-based indexing.
+\[
+\begin{array}{c|rrrrrrr}
+ j&0&1&2&3&4&5&6\\ \hline
+ a_j&0&0&0&0&0&0&6\\
+ b_j&12&0&12&6&12&0&6\\
+ m_j&301&124&253&436&540&615&062
+\end{array}
+\]
+For input $18j+t$ keep the entry of $A$ in the block row given by
+digit $t\bmod 3$ of the string $m_j$. These entries define $M_0$.
+At each residue the chosen rows form a permutation, and all shifts
+are multiples of three. In each fibre order both row and data sites
+by $(t\bmod 3,\lfloor t/3\rfloor)$. This gives $21\times42$ masked
+arrays of circulants of size six. The matrix equalities between these
+two labellings, including the data permutation, are verified in
+\path{src/v2/cyclic_marks.py}. Among the 441 cross-row intersections,
+315 are empty and 126 have two blocks with the same exponent difference.
+Within either sector distinct binary rows share at most one site.
+For the seven original cycles, each of the 21 incident blocks of
+$A+BM_0$ has nonconstant row weight, excluding the displayed product
+form by the argument of Appendix~\ref{app:mask}. Because its
+basis-independent score $Q=128/21$ exceeds the ceiling $6$ of
+Theorem~\ref{thm:all}, this example establishes the strict separation
+in score through 300 sites without an assumption about stabilizer bases.
+
+\paragraph{A full-period matching.}
+Take $s=3$ for $\code{162}{4}{14}$. The three exponent rows of $A$ are
+$(0,0,0)$, $(0,a,b)$ and $(0,c,e)$. For column $jL+t$ select
+the one in the block row indexed by character $t$ of word $j$ in
+the table, counting from zero. All three words have length $L$.
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrlrl@{}}
+\toprule
+$n$ & $d$ & $L$ & $a,b,c,e$ & $j$ & Selected row word\\
+\midrule
+\rowsfrom{generated/changes.tex}
+\bottomrule
+\end{tabular}
+\end{center}
+This is a permutation on $3L$ sites. The resulting code has no
+same-type Tanner four-cycles. Six of its nine horizontal blocks have
+nonconstant row weights, so the test of Appendix~\ref{app:mask}
+again rules out conversion to \eqref{eq:product} by relabelling
+the displayed matrices. Both sector exclusions here use every root.
+
+For the specific $\code{400}{8}{19}$ generator above, \emph{no}
+choice of this matching reaches distance 20. Indeed, each old
+$Z$ logical $(h,w)$ becomes $(h,w+M_0h)$. Thus a necessary condition is
+\[
+ \sum_{i\in\operatorname{supp}(w),\,j\in\operatorname{supp}(h)}
+ (M_0)_{ij}
+ \ \le\ \left\lfloor\frac{2|h|+|w|-20}{2}\right\rfloor.
+\]
+Use the same condition on the transposed matching for $X$ logicals
+after interchanging halves. A search for violations provided 60
+words. After checking nontriviality and taking all 20 translates,
+remove duplicate and vacuous inequalities. The 670 remaining
+inequalities are inconsistent with a perfect matching. To reproduce
+this small calculation, use 600 binary variables and impose exactly
+one per row and column. For an upper bound $b$ forbid all subsets
+of $b+1$ variables from simultaneously taking value one. This gives
+15,190 clauses in total. Both CaDiCaL and Glucose report unsatisfiable.
+The replay in \path{src/v2/shear_bound.py} constructs this formula
+directly from the words. The restriction is to this single
+modification of this generator.
+
+\paragraph{Arbitrary single-step moves at length 400.}
+We can remove the matching restriction. Choose any binary submatrix
+$M\le A$ and use the same shear. Moving an incidence changes its row
+by one in $A$ and its column by one in the transpose construction.
+There are no coincident endpoints in a block of this generator.
+For the row weights to remain five, the numbers of marked incidences
+in two successive rows must agree. Transposition gives the column
+condition. Thus the row and column totals of $M$ must be constant
+within their respective fibres, independently taking values from
+zero to three. These conditions also preserve every data degree.
+
+For a distance of at least 20 we require, over $\F_2$,
+\[
+                |h|+|w+Mh|\ge20
+\]
+for each old $Z$ logical, and the corresponding inequality with
+$M^T$ for each $X$ logical. We found 961 words whose translates
+suffice for a contradiction. The independent reconstruction in
+\path{src/v2/fibre_proof.py} compares each degree with the first
+in its fibre by truth table and introduces a bit for each nontrivial
+XOR. This takes 1,800 variables including the 600 marks. After
+removing constant contributions and duplicate tests, 17,640
+cardinality constraints remain. GlucoseCard finds them inconsistent,
+as it does with a second encoding using degree thresholds.
+Consequently even a different subset at each physical position
+cannot raise this generator's distance by one in a single such move.

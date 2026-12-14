@@ -1,0 +1,101 @@
+\section{Abelian masks with two triangle blocks}
+\label{app:triangles}
+The translations of the 252-site example suggest a finite comparison
+beyond the scalar product. Let $G$ be abelian of order $L$. Replace
+each incidence of an integer mask by an independent translation of
+$G$, using distinct translations for parallel incidences. Consider
+\[
+  H_X : [A\mid B],\qquad H_Z : [B\mid C^T],
+  \qquad B=J_3-I_3 .
+\]
+Here the display specifies multiplicities only. The two copies of
+$B$ can have different labels. $A,C$ are nonnegative integer
+three-by-three arrays with row and column sums three.
+We require commutation, a connected Tanner graph and no four-cycle
+inside either check type. No cyclicity assumption on $G$ is needed.
+
+\begin{proposition}
+For $17\le L\le70$ every such code with $k>0$ and $d\ge12$ is weakly
+dominated by a point in our list or the pinned comparison set.
+\end{proposition}
+\begin{proof}
+Write $g_X,g_Z$ for the numbers of cycles in the respective
+degree-two blocks and $\nu_X,\nu_Z$ for the row nullities.
+Then $k=\nu_X+\nu_Z$. Each $X$-cycle indicator on the right
+commutes with $H_X$. The subspace of $Z$ stabilizers on that half has
+dimension $g_Z-\nu_Z$, since the left block of $H_Z$ must cancel.
+Thus the indicators contribute $g_X-g_Z+\nu_Z$ independent logical
+classes. The analogous count on the other half is $g_Z-g_X+\nu_X$.
+The side with more cycles has a nonzero class, taking a side with
+positive count in case of a tie. All cycles on a side have equal
+length, since one tour translates by a fixed group element. Hence
+\[
+ d\ \le\ 3L/\max(g_X,g_Z).
+\]
+A one-dimensional row relation space would be fixed under every
+translation and thus constant on each row orbit. The triangle
+forces equal constants and the cubic columns force zero. This also
+excludes $k=1$.
+
+At the trivial character, commutation gives $A=C\bmod 2$.
+Permuting the two sets of three labels and exchanging the sectors
+gives eleven mask pairs. For each pair of opposite row orbits, list
+all paths through a common data orbit, counting multiplicity.
+Each path yields a difference of translation labels. The binary
+product vanishes exactly when each group difference occurs evenly.
+Pair equal differences. Two paths in a pair cannot share one
+incidence, since this would repeat a parallel translation. Seven
+mask pairs admit such pairings. The $85\,603$ pairings give
+559 representatives under the mask stabilizer and permutations
+of parallel edges. Fix translations to zero on a spanning tree of
+the twelve orbits. The 19 remaining labels satisfy 18 linear
+pairing equations. We compute their integer Smith form, discarding
+systems that force a repeated edge or two equal differences on
+distinct same-sector paths. This leaves 21 systems.
+
+For a Smith system with $m$ entries other than units, write them
+as $a_1,\ldots,a_m$, using zero for free coordinates. Connectedness
+requires a surjection $\Z^m\to G$ killing $a_i e_i$. Indeed, the
+tree-gauged labels generate exactly the subgroup of shifts reachable
+on closed walks. For cyclic $G$ we enumerate a primitive vector
+modulo units, normalizing its first unit separately at each prime
+power. Independently we enumerate the column Hermite forms $H$
+of determinant $L$ with $a_i e_i\in H\Z^m$. These kernels classify
+all surjections up to target isomorphism. For the noncyclic part
+keep forms whose $(m-1)$-minors have common divisor greater than
+one. The complementary count agrees with the cyclic enumeration
+for every system and $L$.
+
+For the rank test, the first two edges of a triangle express the
+three coefficient functions of a row relation as translates of one
+function. The last edge makes it invariant under the tour shift.
+Each cubic column imposes a sum of three translates equal to zero.
+On a cyclic quotient of size $g$ the nullity is the degree of the
+binary gcd of $x^g+1$ and these three trinomials, with multiplicities.
+For general groups we use binary elimination on translation matrices.
+A quotient of power-of-two size gives no relation, since a nonzero
+invariant subspace under a finite abelian 2-group in characteristic
+two contains a constant function. To see this, take successive
+kernels of the commuting nilpotents $P_i-I$ for generators $P_i$.
+All three trinomials act as the identity on constants.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Group & Connected assignments & After girth test & Explicit witnesses\\
+\midrule
+Cyclic     & $1\,447\,975$ & $1\,286\,766$ & $36\,285$\\
+Noncyclic  & $169\,701$    & $144\,559$    & $5\,459$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Counts are over pairing representatives and can include equivalent
+codes. For each surviving dimension and length we take the larger
+of 12 and one more than the best distance with at most that length
+and at least that dimension in the comparison set. After the cycle
+bound and rank tests, all $41\,744$ remaining assignments have an
+explicit logical below this target. The replay checks its syndrome
+and independence from stabilizers. The enumeration and witnesses
+are in \path{src/v2/three_arrays.py}, \path{src/v2/three_rank.py},
+\path{src/v2/three_abelian.py} and \path{src/v2/three_proof.py}.
+\end{proof}

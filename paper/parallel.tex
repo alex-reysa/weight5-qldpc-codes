@@ -1,0 +1,114 @@
+\section{Two shifts in one block}\label{app:multiple}
+\begin{theorem}\label{thm:multigraph}
+The two maxima of Theorem~\ref{thm:optimal} hold also for any connected
+cubic bipartite incidence multigraph in \eqref{eq:product}, with distinct
+shifts at parallel incidences. In particular, each occupied block can be
+a sum of shifts.
+\end{theorem}
+
+\paragraph{Parity support.}
+A triple incidence consumes both degrees and isolates its two endpoints.
+In that case $s=1$, $M=(1)$ and $k=0$. It remains to consider at
+least one double incidence, assuming no triples. In $M$ all degrees are
+one or three. The degree-one vertices, called leaves, are matched
+across the two sides by the erased double incidences. Each component of
+$M$ contains a leaf, since a cubic component has no way to meet another
+component of the full support. Suppose its binary rank is $r'$. Grow
+a row basis starting at a leaf row, transposing if necessary. After the
+first column each independent row that reaches a new column can add at
+most two. Thus there are at most $2r'-1$ columns. Growing from an
+arbitrary column gives at most $2r'+1$ rows. Summing over components,
+$r=\rk M\ge s/2$.
+
+For this appendix set $q=6$ through $n=300$ and $q=22/3$ above.
+A counterexample must have
+$L\ge g=\max(12,1+\lfloor\sqrt{qsL/(s-r)}\rfloor)$ and $sL\le210$.
+In particular $2\le s\le14$. The check for $s=15,16,17$ is direct
+using $s-r\le\lfloor s/2\rfloor$. We use the following finite enumeration.
+Its input is only the integer range above.
+\begin{enumerate}
+\item Let each side have $h$ leaves. Transpose so that the number $t$
+of distinct leaf rows is at least the number of distinct leaf columns.
+Place these $t$ rows first in a basis as $e_1,\ldots,e_t$.
+The multiplicities of the leaf rows are between one and three and sum
+to $h$. Try them in decreasing order. We have
+$t\le h\le\min(3t,s-r+t)$ and $s\le3r-2t$, by coverage.
+\item Complete the basis by $r-t$ triples. In its remaining $s-t$
+columns the restrictions are nonempty subsets of these $r-t$ rows
+of size at most three. Sort singleton multiplicities by permuting those
+rows. For the first $t$ columns try all remaining incidences consistent
+with degree three, allowing none. Sort the two- and three-subsets
+in the remaining columns with repetition and require every basis
+triple to have size three. Equal columns in the basis remain equal
+in the full matrix. If a triple twin would give
+$2+\lfloor 2L/3\rfloor<g$ for all candidate $L$, equal projected
+columns must be leaves.
+\item Discard dependent bases. Fill the remaining rows from the
+weight-three words in their span. Require $h$ column leaves, no other
+degree except three, and no leafless component. Identify matrices under
+row and column permutations by bipartite graph isomorphism. Restore a
+matching between leaves, using only unoccupied positions. Leaves
+sharing a neighbour are interchangeable. Keep connected restorations.
+\end{enumerate}
+This gives 56 parity matrices and 771 restorations before removing
+duplicate isomorphism classes. Through $s=10$, a separate enumeration
+by \texttt{genbg} of the support with doubles replaced by single edges,
+followed by all possible doublings, agrees on 147 relevant classes.
+There are 2,004 tests of a restored matrix and circumference after the
+triple-twin bound, counting repetitions.
+
+\paragraph{Twisted intervals.}
+Consider two leaf columns with the same single neighbour. Their doubled
+incidences have distinct row endpoints $u,v$. By shifting the fibres and
+ordering each pair, the two displacements can be taken as
+$1\le a,b\le\lfloor L/2\rfloor$, with first shift zero and both singles
+at zero. For $1\le j\le\lfloor L/2\rfloor$ put
+\[
+ f(z)=\lfloor jz/L\rfloor\bmod 2,\qquad z\in\Z .
+\]
+The function can be antiperiodic, but its first difference is periodic
+and has exactly $j$ ones in one period. Use that difference on both
+horizontal fibres. The common row cancels. At $u$ the vertical
+solution is $f(z)+f(z-a)+x$ and at $v$ it is $f(z)+f(z-b)+y$ for bits
+$x,y$. The difference of floors for step $a$ takes two adjacent values
+with mean $ja/L$, so the first weight is precisely $|ja+Lx|_{2L}$.
+If $j$ is odd the projected word is nonzero. For even $j$, $f$ is
+periodic and its boundary gives exactly the vector with $x=y=0$.
+Hence whenever $j$ is odd or $xe_u+ye_v\notin\im M$,
+\[
+ d\le 2j+|ja+Lx|_{2L}+|jb+Ly|_{2L}.
+\]
+Also, if $e_u\notin\im M$, take the boundary of an interval of length
+$a$ on the first column and add the full fibre at $u$. Its weight is
+$2+a+(L-2a)=2+L-a$. The same holds on the other side and after transpose.
+Test all displacements consistently across these pair constraints.
+Only 17 tests remain on four supports.
+
+\paragraph{The last four supports.}
+Two have $s=7,9$ with one double edge. They contain a projected
+four-site word on a $K_4$ completion graph, with six and seven eligible
+nonzero chord masks respectively. Maximizing the smaller bound in
+Lemmas~\ref{lem:gauge} and~\ref{lem:half} over all three residues gives
+$24,25,26,26,27$ for $L=26,\ldots,30$ at $s=7$, and $22$ for $L=23$
+at $s=9$. Each is below its gate.
+
+The other two have a degree-three row and column joined by two or three
+internally disjoint arms. Each arm alternates single, double, single,
+double, single. With two arms there is also a direct single incidence.
+Let $a,b$ be the two positive circular displacements on one arm.
+The one-site bound on any two arms at either end requires each
+displacement to be at least $g-2-\lfloor L/2\rfloor$.
+Choose two starting columns with aligned single sites. In each arm cancel
+the double endpoint by putting two sites on the next column.
+The remaining four endpoints in its terminal row are a translate
+of $0,a,b,a+b$, up to reflecting the pairs. They cost at most
+$L-a-b+|a-b|$ by pairing the outer and inner positions. The projected
+word still has its two starting columns. Consequently
+\[
+ d\le 6+2\bigl(L-2(g-2-\lfloor L/2\rfloor)\bigr)<g
+\]
+for $s=5,\ L=37,\ldots,42$ and $s=7,\ L=26,\ldots,30$.
+This proves Theorem~\ref{thm:multigraph}. The replay is
+\path{src/v2/multi_proof.py}. This extension concerns the score
+maximum only. The fixed-dimension lists are for simple supports.
+\hfill$\square$

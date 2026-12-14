@@ -1,0 +1,255 @@
+\section{Search, certification and comparison}
+\label{sec:exact}
+\subsection{Sampling outside the finite proof}
+Our search began with the Fano and Desargues projections. We sampled
+voltages in the full cyclic group and subgroups, then expanded to
+girth-six and shorter-cycle graphs, repeated entries and rectangular
+arrays. We used the tests of Section~\ref{sec:gauge} and their
+transposes. The upper screens can be weak on words of larger projected
+weight. The search stores only a capped number of lifts per score
+and worker. Its result is a set of constructions. The optima in
+Theorems~\ref{thm:optimal} and~\ref{thm:curves} rely on separate
+exhaustive arguments.
+
+For the two-row vertical matrix of Section~\ref{sec:construction},
+we tried $g=2,3,4$. Of the 3,748 projected inputs, 2,029,
+1,617 and 102 have dimension six, eight and ten respectively.
+The verifier checks each dimension both by polynomial Smith
+reduction and by binary rank. We sampled 89 of these projections,
+stratifying by size, orbit count, dimension and minimum projected
+weight. A horizontal incidence labelled by an orbit displacement $b$ and a free shift $a$ connects column orbit $i$
+to row orbit $i+b\bmod g$. We add $\lfloor(i+b)/g\rfloor$ to $a$
+for the cyclic model, and zero for the direct product. For the
+two-row unfolding, a horizontal displacement of one within a vertical
+orbit is two steps around its cycle. We tested these even
+displacements and the more general single-step ones. In each
+family the 167 even-step inputs used $87\,000\,000$ draws and the
+250 general inputs $120\,960\,000$. Of the retained lifts,
+4,650 and 4,639 distinct instances, respectively, went to the
+two-sector solver. Neither supplied a final point. The larger search
+over unrestricted cubic arrays includes the successful odd
+circumferences. At dimension four we lowered the screen to the distance needed
+to improve on the length of the corresponding archive code.
+For the six-row projection of nullity two without twins,
+46 shift assignments at $L=18$ survived the four- and six-site tests
+up to the symmetries used here. Short logicals removed 45. The remaining
+$\code{216}{4}{17}$ saves 12 data qubits over the archive's
+$\code{228}{4}{17}$, which we also recertified.
+The minimum length for ten logical qubits at $d=13$
+comes from $s=15$, so we extended the support enumeration beyond 14.
+
+\paragraph{Two logical qubits from two repeated entries.}
+For the low-rate end of the frontier, we varied four exponents in
+\begin{equation}\label{eq:leaf}
+ A=\begin{pmatrix}
+  1&1&1\\ 1+x^a&0&x^c\\0&1+x^b&x^e
+ \end{pmatrix},\qquad x=P,\quad 1\le a\le b\le \lfloor L/2\rfloor .
+\end{equation}
+Here $M$ has rank two. Reversing the cyclic index on transposition
+gives the same family. More precisely, transpose the polynomial
+array, order its rows as $3,1,2$ and its columns as $2,3,1$, then
+multiply the rows by $(1,x^c,x^e)$ and columns by
+$(x^{-c},x^{-e},1)$. This recovers $A$. In binary coordinates
+this gives sector duality after exchange of the two data halves,
+with a reversal of all cyclic indices. We still certify both sectors
+independently.
+
+For an upper test, write $\partial=1+x$, $S_a=1+x+\cdots+x^{a-1}$
+and let $u,v$ have the same parity. Choose $\partial p=u+v$.
+A horizontal word $(u,v,\partial f)$ has the vertical filling
+\[
+          (p+f,\ S_a u+x^c f,\ S_b v+x^e f).
+\]
+Any of the three entries can also be complemented. With $u,v$ odd
+this word is logical by projection. With both even, taking the
+appropriate complement on one of the last two entries gives a
+nonzero vertical class. After undoing the two shifts, the bitwise
+majority of the three summands without $f$ minimizes the vertical
+weight. We also test small changes to reduce $|\partial f|$.
+The screen tries intervals and regularly spaced boundaries in
+$44\,286\,084$ assignments, retaining a capped sample for sector
+solves. We took 38,757 distinct assignments from four
+overlapping samples on eight workers. The first sector met the
+working target on 2,495 of them. We solved the second sector on
+all 2,495 and checked the returned logical operators by projection
+or by the vertical class in \eqref{eq:sequence}. This sampling
+does not give a lower bound for the family. We certify selected
+distances by the two tests below.
+
+The resulting two-logical codes cover every integer distance from
+12 to 26. They include $\code{102}{2}{12}$, $\code{252}{2}{20}$,
+$\code{282}{2}{21}$ and $\code{420}{2}{26}$. To reproduce the
+last code, set $(L,a,b,c,e)=(70,13,19,21,14)$ in \eqref{eq:leaf}
+and use the checks of \eqref{eq:product}. This series illustrates a
+different objective from maximizing $Q$. At distance 21, if two
+logical qubits suffice, the smallest listed block drops from 420 to
+282 sites. Keeping six logical qubits instead requires 378 sites in
+the combined list. At distance 26 no archive entry fits in the
+420-site window. The score of our longest two-logical product is
+only $338/105\simeq3.22$.
+
+\paragraph{Odd-weight pair partitions.}
+For binary masks $M_X,M_Z$ of equal width, choose five positions per
+row and at most five per column across both masks. Require
+$M_XM_Z^T=0$. A cross-type row pair shares zero, two or four columns.
+Partition these intersections into pairs. For a pair $\{u,v\}$ shared
+by rows $i,j$, solve
+\[
+ E^X_{iu}-E^Z_{ju}=E^X_{iv}-E^Z_{jv}\pmod L .
+\]
+This pairs identical circulants in $H_XH_Z^T$. Same-type four-cycles
+are excluded by forbidding equality of the corresponding differences
+within each mask. The masks accommodate the odd weight that an
+all-occupied equal-width construction cannot have. This extends the
+pairing idea in Ref.~\cite{pair}. Other choices of lift can change the
+logical obstructions~\cite{xiong}.
+
+We fixed a spanning tree of the incidence graph to zero, generated
+solutions over prime fields and used integer Smith form over composite
+moduli. For a Smith diagonal entry $a$, the corresponding free parameter
+runs over multiples of $L/\gcd(a,L)$, including all residues for
+$a=0$. We required a connected lift and recomputed binary ranks.
+The arbitrary masks, ring masks, doubled-edge masks and sparse
+structured controls in the first search included many equivalent lifts
+and overlapped the product family. Of 13,944 retained trials, 6,915
+encoded nothing. A further binary-cover search led to 53,471 distinct
+eligible prime-lift samples after thinning. For 45,782 of them direct
+kernel witnesses sufficed to reject $d\ge12$. The rest went to
+one or both sector solves. Over composite moduli the outcome changed. From $216\,328\,482$
+assignments across $7\,817$ tasks we retained $51\,824$ before removing
+unit multiples. The $\code{126}{4}{12}$ and $\code{144}{4}{13}$ masks
+each save six data qubits over the prior minimum at their dimension
+and distance. Both use weight five throughout. They are outside our
+displayed product form, as shown in Appendix~\ref{app:mask}. Table~\ref{tab:budget}
+distinguishes sampling budgets from enumeration counts. For the
+smaller class of masked abelian lifts with three row orbits per
+sector and two triangle blocks, Appendix~\ref{app:triangles} gives
+a complete comparison, including noncyclic groups.
+
+A matching modification of a three-by-three product gives a third
+six-qubit saving at $\code{162}{4}{14}$. We allowed the shifts to
+vary along a fibre while retaining five incidences at every vertex.
+After testing pairs of columns with short vertical fillings, we used
+violations of the target distance to constrain the matching. The
+new generator and a limitation of this approach appear in
+Appendix~\ref{app:move}.
+
+On the Fano plane we used a matching variable for every physical
+incidence of the cubic array. A projected word on four fibres, completed
+by six paths, bounds how many marked endpoints may lie on its paths.
+Appendix~\ref{app:move} gives the inequality. At circumference 18 we
+tested six residual assignments in both orientations. Two of the twelve
+passed the matching search at 16, and one supplied the period-three
+generator in that appendix. It improves the best distance for at least
+six logical qubits through 252 sites from 14 in the archive to 16.
+At circumferences 20 and 21 the analogous restricted tests gave no
+survivors on 56 and 12 signed inputs at targets 17 and 18, respectively.
+An analogous test on selected Desargues arrays ruled out 2,218
+signed inputs at circumference 20 and target 20, and 580 signed
+inputs at circumference 21 at both targets 20 and 21. For each
+negative result the replay regenerates the initial constraints and
+checks infeasibility after adding the necessary inequalities from
+the stored logical words. These counts refer to selected parent
+arrays, with no period restriction on the matching. The separate
+period-four obstruction in Appendix~\ref{app:period4} covers
+every shift assignment at circumference 20.
+
+Although the masks and matching searches started from different
+data, the four non-scalar examples admit a common description.
+One can recover the cycles directly from the two binary matrices.
+Commutation then converts each cubic incidence to a map that goes
+once around a cycle. In all four cases, shifting a single matching
+suffices. Appendix~\ref{app:transport} proves the reduction under
+explicit hypotheses and gives the short generators.
+
+\subsection{Two independent distance tests}
+For one Pauli sector let $C$ be the opposite check matrix, $S$ the
+same-type checks and $D$ a basis of $\ker S$ modulo $\im C^T$ written
+as rows. All calculations are binary. A word $v$ is a nontrivial
+logical exactly when $Cv=0$ and $Dv\ne0$. We construct the rows of
+$D$ by elimination and check independence modulo the rows of $C$.
+All selected codes pass rank, commutation, degree and connectivity
+tests. Every physical column is nonzero in each sector, excluding
+single-site stabilizers. We also check connectivity after replacing
+each check set by a reduced row echelon basis. A factorization on
+disjoint coordinate sets would disconnect that basis.
+
+We run the unmodified QEDist executable~\cite{qedist} with the two
+check matrices, sector, full exact mode and no supplied witness or
+distance. We require equal upper and lower bounds and verify the
+returned word by syndrome and rank. Independently, the C enumerator
+in \path{src/exclude.c} tests existence through weight $d-1$.
+Its completeness follows from the following observations.
+\begin{enumerate}
+\item A minimum nontrivial support cannot contain a nonempty proper
+zero-syndrome subset. Either the subset or the complement would be a
+shorter logical. Thus at a nonempty partial support, stop at zero
+syndrome and test the logical mask.
+\item Otherwise choose an odd check with the fewest available sites.
+A completion must include at least one of them. Branch on the first
+selected site in a fixed list, excluding earlier sites in later
+branches. This partitions completions. Any packing of odd checks with
+disjoint neighbourhoods lower bounds the remaining weight. Two greedy
+orders give valid pruning tests.
+\item A minimum word cannot contain more than half of any row of
+$S$, as adding that row preserves its class. When all roots are
+covered, prefer the lexicographically least binary word among
+minima. At equality it cannot contain the first site of that row,
+since complementing the row would give a smaller word. With symmetry
+reduction we disable this tie rule. We explicitly check each
+permutation on both check sets. A minimum word can be moved to meet
+a root representative, and is assigned to its first such root.
+\end{enumerate}
+For the expensive cases we number the reachable depth-four subtrees
+in that fixed order and distribute their indices modulo 64. Every
+partition must report the same input digest and cutoff, with no
+counterexample. The offline replay also checks the combined node
+count. Both solvers give $d_X=d_Z=d$ on every construction in
+Appendix~\ref{app:gen}.
+
+\subsection{Finite frontier}
+We minimize $n$ and maximize $k,d$ simultaneously. The prior set is
+the entire weight-at-most-five part of Ref.~\cite{archive}, including
+non-CSS entries, with no connectivity or qubit-degree filter. Of
+4,996 records, 953 pass the weight test, 88 also have $d\ge12$ and
+49 lie in our length window. Each of these 88 uses the archive's
+\texttt{upper\_bound} label. We take its reported distance at face value
+for comparison. Selected controls are independently certified as above.
+The comparison admits shorter codes outside the displayed interval as
+possible dominators.
+
+There were \nprior{} nondominated parameter triples in the window.
+Our \nproducts{} products, \nmasks{} masked constructions and
+one matching modification each improve the best reported distance among
+codes of at most the same length and at least the same dimension.
+They displace \ndrop{} prior triples and give \ncombined{} points
+in the union. Of our contributions, 22 fit within 300 sites,
+including three whose scores exceed $50/9$. The five surviving
+archive triples all have $k=4$. They attain distances
+$15,16,18,19,20$ at lengths $180,192,240,264,288$, respectively.
+Figure~\ref{fig:front} distinguishes improvement in $Q$ from
+improvement at fixed length and dimension. A score at smaller
+distance can be larger. The hyperbolic $\code{150}{32}{6}$
+has $Q=7.68$. Removing both length and distance restrictions
+gives a maximum \emph{reported} score of about 12.94 at
+$\code{900}{182}{8}$ for check weight at most five
+(Fig.~\ref{fig:census}). We have not recertified the 900-site entry.
+Neither the finite product optima
+nor the database comparison proves an unrestricted world record.
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/lengths.pdf}
+\caption{Minimum block length at two dimension requirements.
+A point at $d$ admits codes of distance \emph{at least} $d$ and
+length at most 420. Each open circle uses the archive alone.
+Squares give minima when the present constructions are included.
+A square inside an open circle means the two minima agree. Missing
+points mean the respective list contains no eligible code.}
+\label{fig:lengths}
+\end{figure}
+Figure~\ref{fig:lengths} illustrates why a score improvement can
+leave part of a frontier intact. Requiring at least four logical
+qubits at distance 20 still favours the 288-site reference.
+At distance 21 the minimum in the same comparison changes from
+420 to 336. At distance 22 it changes from 420 to 360.
